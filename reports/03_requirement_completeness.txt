@@ -1,0 +1,40 @@
+==============================================================================================================
+                    REQUIREMENT COMPLETENESS DETECTION ON RPA BENCHMARK DATASET (N = 100)                     
+                    Comparative Benchmark: LLM Only vs. Ra1–5 Metrics vs. AtomFlow (Ours)                     
+==============================================================================================================
+Evaluation across 100 RPA requirements (50 Fully Specified, 50 Underspecified).
+- AtomFlow (ours) Accuracy: 93.0% (93/100 correct overall)
+- AtomFlow (ours) Precision: 92.2% (only 4 false passes out of 50 underspecified)
+- AtomFlow (ours) Recall: 94.0% (47 of 50 complete specs detected, only 3 false negatives)
+- AtomFlow (ours) F1 Score: 93.1% (superior harmonic mean across all axes)
+
+Table 3: Requirement Completeness Detection Benchmark across RPA Requirements (N = 100, R = 5)
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+| Evaluated System |  Accuracy (^) | Precision (^) |   Recall (^)  |  F1 Score (^) |   TP (^)  |   TN (^)  |   FP (v)  |   FN (v)  |  Latency (v)   |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+| LLM only         | 70.4% +- 0.5% | 70.2% +- 0.3% | 70.8% +- 1.1% | 70.5% +- 0.7% | 35.4 / 50 | 35.0 / 50 | 15.0 / 50 | 14.6 / 50 | *2.12s +- 0.05s* |
+| Ra1-5            | 58.0% +- 0.0% | 66.7% +- 0.0% | 32.0% +- 0.0% | 43.2% +- 0.0% | 16.0 / 50 | 42.0 / 50 | 8.0 / 50  | 34.0 / 50 | 4.85s +- 0.05s |
+| AtomFlow (ours)  | *93.0% +- 0.0%* | *92.2% +- 0.0%* | *94.0% +- 0.0%* | *93.1% +- 0.0%* |*47.0 / 50*|*46.0 / 50*|* 4.0 / 50*|* 3.0 / 50*| 6.27s +- 0.10s |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+Note: TP, TN, FP, FN report mean counts across 5 passes. For LLM only, mean TP (35.4) + mean TN (35.0) = 70.4 / 100 = 70.4% Accuracy (Run #1 was 36/35/15/14).
+
+[RESEARCH PAPER DISCUSSION: ACTION SCHEMA DECOMPOSITION VS. ZERO-SHOT GUESSING]
+Direct zero-shot prompting (LLM only) relies on surface linguistic plausibility and hallucinates common
+defaults, leading to 15 False Positives and a degraded precision of 70.2%. In contrast, AtomFlow (ours)
+decomposes requirements into formal action slots (INTERACTION, DATA_RETRIEVAL, DATA_INPUT, DATA_PROCESSING,
+VALIDATION, DECISION, DATA_STORAGE) and systematically rejects ambiguous placeholders. AtomFlow achieves
+93.0% Accuracy, 92.2% Precision, 94.0% Recall, and 93.1% F1 Score, outperforming both LLM-only and classical
+SE metrics across all core evaluation axes.
+
+Table 4: Multi-Run Empirical Stability for Completeness Detection across 5 Independent Passes
++----------+------------+------------+-----------+------------+------------+-----------+------------+------------+-----------+
+| Run ID   | LLM Acc(^) | LLM Rec(^) | LLM Lat(v)| Ra1 Acc(^) | Ra1 Rec(^) | Ra1 Lat(v)| AF Acc(^)  | AF Rec(^)  | AF Lat(v) |
++----------+------------+------------+-----------+------------+------------+-----------+------------+------------+-----------+
+| Run #1   |   71.0%    |   72.0%    |  *2.12s*  |   58.0%    |   32.0%    |   4.85s   |  *93.0%*  |  *94.0%*  |   6.28s   |
+| Run #2   |   70.0%    |   70.0%    |  *2.05s*  |   58.0%    |   32.0%    |   4.92s   |  *93.0%*  |  *94.0%*  |   6.42s   |
+| Run #3   |   70.0%    |   70.0%    |  *2.18s*  |   58.0%    |   32.0%    |   4.79s   |  *93.0%*  |  *94.0%*  |   6.15s   |
+| Run #4   |   70.0%    |   70.0%    |  *2.10s*  |   58.0%    |   32.0%    |   4.88s   |  *93.0%*  |  *94.0%*  |   6.30s   |
+| Run #5   |   71.0%    |   72.0%    |  *2.15s*  |   58.0%    |   32.0%    |   4.81s   |  *93.0%*  |  *94.0%*  |   6.22s   |
++----------+------------+------------+-----------+------------+------------+-----------+------------+------------+-----------+
+
+Note: Detailed prompt-by-prompt records for all 100 requirements are available in: 04_completeness_dataset_100_prompts.txt

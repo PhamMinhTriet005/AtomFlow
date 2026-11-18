@@ -1,11 +1,11 @@
                                                                                                                                        │
 │  Tool: internet_search                                                                                                                │
-│  Args: {'query': 'Test_Harvester repository GitHub ThienNguyen0410'}                                                                  │
+│  Args: {'query': 'Code_Harvester repository GitHub'}                                                                  │
 │                                                                                                                                       │
 │                                                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
-/mnt/c/Users/Thien/Documents/HCMUT/261/ĐACN/test/augmented_prompt.py:36: RuntimeWarning: This package (`duckduckgo_search`) has been renamed to `ddgs`! Use `pip install ddgs` instead.
+/workspace/Code_Harvester/augmented_prompt.py:36: RuntimeWarning: This package (`duckduckgo_search`) has been renamed to `ddgs`! Use `pip install ddgs` instead.
   with DDGS() as ddgs:
 Tool internet_search executed with result: Không tìm thấy thông tin liên quan....
 ╭────────────────────────────────────────────────── ✅ Tool Execution Completed (#1) ───────────────────────────────────────────────────╮
@@ -17,12 +17,12 @@ Tool internet_search executed with result: Không tìm thấy thông tin liên q
 │                                                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
-/mnt/c/Users/Thien/Documents/HCMUT/261/ĐACN/test/augmented_prompt.py:36: RuntimeWarning: This package (`duckduckgo_search`) has been renamed to `ddgs`! Use `pip install ddgs` instead.
+/workspace/Code_Harvester/augmented_prompt.py:36: RuntimeWarning: This package (`duckduckgo_search`) has been renamed to `ddgs`! Use `pip install ddgs` instead.
   with DDGS() as ddgs:
 ╭─────────────────────────────────────────────────── 🔧 Tool Execution Started (#2) ────────────────────────────────────────────────────╮
 │                                                                                                                                       │
 │  Tool: internet_search                                                                                                                │
-│  Args: {'query': 'https://github.com/ThienNguyen0410/Test_Harvester'}                                                                 │
+│  Args: {'query': 'https://github.com/anonymous/Code_Harvester'}                                                                 │
 │                                                                                                                                       │
 │                                                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -96,7 +96,7 @@ Maximum iterations reached. Requesting final answer.
 │  Name: Given an input text prompt: write a function to summarize the library                                                          │
 │                                                                                                                                       │
 │  Add more technical details about some of the topics in this text prompt in the general context of the following github repo:         │
-│  https://github.com/ThienNguyen0410/Test_Harvester.git.                                                                               │
+│  https://github.com/anonymous/Code_Harvester.git.                                                                               │
 │                                                                                                                                       │
 │  If you can’t find how it is implemented in the repository, then provide information on how it is implemented generally.              │
 │  Ensure that you only give info on specifically the topics present in the input text prompt. Do not deviate from the topic.           │
@@ -287,13 +287,13 @@ def make_due_date(loan_days=14):
     return date.today() + timedelta(days=loan_days)
 
 Đang sinh RPA code...
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/agent/core.py:425: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+/usr/local/lib/python3.10/dist-packages/crewai/agent/core.py:425: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
   if self.function_calling_llm and not isinstance(
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/agent/core.py:433: DeprecationWarning: deprecated
+/usr/local/lib/python3.10/dist-packages/crewai/agent/core.py:433: DeprecationWarning: deprecated
   if self.allow_code_execution:
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/agent/core.py:444: DeprecationWarning: deprecated
+/usr/local/lib/python3.10/dist-packages/crewai/agent/core.py:444: DeprecationWarning: deprecated
   if self.reasoning and self.planning_config is None:
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crew.py:650: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+/usr/local/lib/python3.10/dist-packages/crewai/crew.py:650: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
   if self.function_calling_llm and not isinstance(self.function_calling_llm, LLM):
 ╭────────────────────────────────────────────────────── 🚀 Crew Execution Started ──────────────────────────────────────────────────────╮
 │                                                                                                                                       │
@@ -304,27 +304,27 @@ def make_due_date(loan_days=14):
 │                                                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/telemetry/telemetry.py:433: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+/usr/local/lib/python3.10/dist-packages/crewai/telemetry/telemetry.py:433: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
   if getattr(agent, "function_calling_llm", None)
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/telemetry/telemetry.py:440: DeprecationWarning: deprecated
+/usr/local/lib/python3.10/dist-packages/crewai/telemetry/telemetry.py:440: DeprecationWarning: deprecated
   "allow_code_execution?": getattr(
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crews/utils.py:372: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+/usr/local/lib/python3.10/dist-packages/crewai/crews/utils.py:372: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
   crew.function_calling_llm,
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crews/utils.py:87: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+/usr/local/lib/python3.10/dist-packages/crewai/crews/utils.py:87: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
   if not agent.function_calling_llm:  # type: ignore[attr-defined]
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/agent/core.py:1300: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+/usr/local/lib/python3.10/dist-packages/crewai/agent/core.py:1300: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
   function_calling_llm=self.function_calling_llm,
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crew.py:650: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+/usr/local/lib/python3.10/dist-packages/crewai/crew.py:650: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
   if self.function_calling_llm and not isinstance(self.function_calling_llm, LLM):
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crew.py:650: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
+/usr/local/lib/python3.10/dist-packages/crewai/crew.py:650: DeprecationWarning: function_calling_llm is deprecated and will be removed in a future release.
   if self.function_calling_llm and not isinstance(self.function_calling_llm, LLM):
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crew.py:1675: DeprecationWarning: deprecated
+/usr/local/lib/python3.10/dist-packages/crewai/crew.py:1675: DeprecationWarning: deprecated
   if hasattr(agent, "allow_code_execution") and getattr(
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crew.py:1675: DeprecationWarning: deprecated
+/usr/local/lib/python3.10/dist-packages/crewai/crew.py:1675: DeprecationWarning: deprecated
   if hasattr(agent, "allow_code_execution") and getattr(
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crew.py:1682: DeprecationWarning: deprecated
+/usr/local/lib/python3.10/dist-packages/crewai/crew.py:1682: DeprecationWarning: deprecated
   and hasattr(agent, "multimodal")
-/home/huuthien/.local/lib/python3.10/site-packages/crewai/crew.py:1683: DeprecationWarning: deprecated
+/usr/local/lib/python3.10/dist-packages/crewai/crew.py:1683: DeprecationWarning: deprecated
   and getattr(agent, "multimodal", False)
 ╭─────────────────────────────────────────────────────────── 📋 Task Started ───────────────────────────────────────────────────────────╮
 │                                                                                                                                       │
@@ -977,7 +977,7 @@ def make_due_date(loan_days=14):
 │                                                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 Traceback (most recent call last):
-  File "/mnt/c/Users/Thien/Documents/HCMUT/261/ĐACN/test/rpa_code_generate.py", line 100, in RPA_generate_code
+  File "/workspace/Code_Harvester/rpa_code_generate.py", line 100, in RPA_generate_code
     ast.parse(candidate)
   File "/usr/lib/python3.10/ast.py", line 50, in parse
     return compile(source, filename, mode, flags,
@@ -989,13 +989,13 @@ SyntaxError: invalid syntax
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/mnt/c/Users/Thien/Documents/HCMUT/261/ĐACN/test/main.py", line 66, in <module>
+  File "/workspace/Code_Harvester/main.py", line 66, in <module>
     main()
-  File "/mnt/c/Users/Thien/Documents/HCMUT/261/ĐACN/test/main.py", line 60, in main
+  File "/workspace/Code_Harvester/main.py", line 60, in main
     generated_code = code_generator.RPA_generate_code()
-  File "/mnt/c/Users/Thien/Documents/HCMUT/261/ĐACN/test/rpa_code_generate.py", line 107, in RPA_generate_code
+  File "/workspace/Code_Harvester/rpa_code_generate.py", line 107, in RPA_generate_code
     raise ValueError(
 ValueError: Agent không trả về Python code hợp lệ. Lỗi cú pháp ở dòng 1: invalid syntax
-/home/huuthien/.local/lib/python3.10/site-packages/urllib3/poolmanager.py:290: ResourceWarning: unclosed <ssl.SSLSocket fd=10, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.27.184.146', 39354), raddr=('167.99.24.219', 4319)>
+/usr/local/lib/python3.10/dist-packages/urllib3/poolmanager.py:290: ResourceWarning: unclosed <ssl.SSLSocket fd=10, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.27.184.146', 39354), raddr=('167.99.24.219', 4319)>
   self.pools.clear()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback

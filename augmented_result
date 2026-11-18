@@ -1,4 +1,4 @@
-huuthien@LAPTOP-FKBM2QC4:/mnt/c/Users/Thien/Documents/HCMUT/261/ĐACN/demo_tool$ python3 test_augmented.py 
+$ python3 test_augmented.py 
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 103/103 [00:00<00:00, 3258.36it/s]
 enter : 0.4709834158420563
@@ -21,7 +21,7 @@ interact with : 0.3668995201587677
 consult : 0.33193907141685486
 tap into : 0.4043442904949188
 make use of : 0.3755702078342438
-huuthien@LAPTOP-FKBM2QC4:/mnt/c/Users/Thien/Documents/HCMUT/261/ĐACN/demo_tool$ python3 test_augmented.py 
+$ python3 test_augmented.py 
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 103/103 [00:00<00:00, 3885.01it/s]
 denial : 0.2223229557275772

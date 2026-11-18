@@ -1,30 +1,13 @@
 import os
-from crewai import Agent, Task, Crew, LLM
+from crewai import Agent, Task, Crew
 from crewai.tools import tool
 from duckduckgo_search import DDGS
-from dotenv import load_dotenv
+from llm_config import get_llm
 
 # ======================
-# 1. Configure the Groq model
+# 1. Configure the GPT model
 # ======================
-load_dotenv()
-
-groq_api_key = os.getenv("GROQ_API_KEY")
-if not groq_api_key:
-    raise ValueError("GROQ_API_KEY is not configured in the .env file.")
-
-# Previous Gemini configuration:
-# llm = LLM(
-#     model="gemini-3.8-flash",
-#     temperature=0.3
-# )
-
-llm = LLM(
-    model="openai/openai/gpt-oss-20b",
-    api_key=groq_api_key,
-    base_url="https://api.groq.com/openai/v1",
-    temperature=0.3,
-)
+llm = get_llm(temperature=0.3)
 
 # ======================
 # 2. Search tool

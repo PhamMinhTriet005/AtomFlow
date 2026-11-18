@@ -1,40 +1,33 @@
 
-from dotenv import load_dotenv
-from crewai import LLM
-import os
 import json
+import os
+import sys
+from pathlib import Path
 
-load_dotenv()
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-groq_api_key = os.getenv("GROQ_API_KEY")
+from llm_config import get_llm
 
-if not groq_api_key:
-    raise ValueError("GROQ_API_KEY is not configured in the .env file.")
-
-
-llm = LLM(
-    model="openai/openai/gpt-oss-20b",
-    api_key=groq_api_key,
-    base_url="https://api.groq.com/openai/v1",
-    temperature=0.3,
-)
+llm = get_llm(temperature=0.3)
 
 CLASSIFICATION_STRATEGY = {
     "PRESERVED": (
-        """There exist a requirment in augmented requirment which has the same meaning with the requirment in original requriment."""
+        """There exists a requirement in augmented requirement which has the same meaning with the requirement in original requirement."""
     ),
 
     "CONTRADICTION": (
-        """There exist a requirment in augmented requirment whose meaning is contradicted with the meaning of the requriment in original requirment."""
+        """There exists a requirement in augmented requirement whose meaning contradicts the meaning of the requirement in original requirement."""
     ),
 
-    "ELIMINATED" : (
-        """The requirment which appear in original prompt but it disappeared in augmented prompt. That requirment is eliminated."""
+    "ELIMINATED": (
+        """The requirement which appeared in original prompt but disappeared in augmented prompt. That requirement is eliminated."""
     ),
 
-    "ADDITION": ("""    
-    The requirment which does not appear in original requirement but it appear in augmented requirment. If it is not contradicted with any requirment in original requirment so that requirment is addition.
-    """)
+    "ADDITION": (
+        """The requirement which does not appear in original requirement but appears in augmented requirement without contradicting any original requirement."""
+    )
 }
 
 
@@ -85,12 +78,12 @@ class Classification_Agent:
         system_prompt = f"""
         You are a Classification Agent.
 
-        Your task is to classify PRESERVED/CONTRADICTION/ELIMINATED/ADDITION for each sub requirments in Sub_requirements_list of
-        ORINAL REQUIREMENT:
+        Your task is to classify PRESERVED/CONTRADICTION/ELIMINATED/ADDITION for each sub-requirement in Sub_requirements_list of
+        ORIGINAL REQUIREMENT:
         {self.requirment_dict}
 
         AND
-        AUGMENTED_REQUIREMENT:
+        AUGMENTED REQUIREMENT:
         {self.augmented_requirment}
 
         CLASSIFICATION_STRATEGY:
@@ -100,12 +93,12 @@ class Classification_Agent:
         {CLASSIFICATION_SCHEMA}
 
         CLASSIFICATION RULES:
-        1. List all requirments in original requirment which is preserved in augmented requirment.
-        2. List all pairs contradiction in List_Of_Contradicted_Pairs.
-        3. List all requirment which satisfy ELIMINATED strategy in ELIMINATED_LIST.
-        4. List all requirment which satisfy ADDIDTION in ADDITION_LIST.
+        1. List all requirements in original requirement which are preserved in augmented requirement.
+        2. List all contradiction pairs in List_Of_Contradicted_Pairs.
+        3. List all requirements which satisfy ELIMINATED strategy in ELIMINATED_LIST.
+        4. List all requirements which satisfy ADDITION in ADDITION_LIST.
         5. Return ONLY a valid JSON object.
-        6. Do onot include Markdown code blocks or explanations.
+        6. Do not include Markdown code blocks or explanations.
         """
         response_text = llm.call(system_prompt)
         response_text = str(response_text).strip()

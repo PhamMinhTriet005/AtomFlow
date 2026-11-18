@@ -5,27 +5,13 @@ import os
 import csv
 import re
 from pathlib import Path
-from dotenv import load_dotenv
-from crewai import LLM
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from agents.RD_Agent import RD_Agent
-
-
-load_dotenv()
-
-groq_api_key = os.getenv("GROQ_API_KEY")
-
-if not groq_api_key:
-    raise ValueError("GROQ_API_KEY is not configured in the .env file.")
-
-openai_api_key = os.getenv("OPENAI_API_KEY") 
-openai_model = os.getenv("GPT_MODEL")
-openai_baseurl = os.getenv("OPENAI_API_BASE")
+from llm_config import get_llm
 """
 This module is used to evaluate the completeness of the user prompt.
 """
@@ -281,22 +267,22 @@ required_fields_status:
 
 7. DATA_STORAGE
 ---------------
-Requirement: "Save the processed employee data into the database at c:/Thien/main.db."
+Requirement: "Save the processed employee data into the database at c:/data/main.db."
 → action_type: DATA_STORAGE
 config:
   operation: "INSERT"          # or "UPDATE" / "SAVE"
-  destination: "c:/Thien/main.db"
+  destination: "c:/data/main.db"
   data: "processed employee data"
 
 required_fields_status:
   isComplete: true
 
 
-Requirement: "Store the processed information of employee's data in the c:/Thien/main.db."
+Requirement: "Store the processed information of employee's data in the c:/data/main.db."
 → action_type: DATA_STORAGE
 config:
   operation: null
-  destination: "c:/Thien/main.db"
+  destination: "c:/data/main.db"
   data: null                   # "processed employee data" is too vague
 
 required_fields_status:
@@ -369,17 +355,17 @@ required_fields_status:
 
 
 BAD EXAMPLE (What you must NOT do):
-Original: "Store the processed information of employee's data in the c:/Thien/main.db."
+Original: "Store the processed information of employee's data in the c:/data/main.db."
 Wrong description: "Store processed employee data into the specified database"
 → This is incorrect because it paraphrases and loses original wording.
 
 GOOD EXAMPLE:
-Original: "Store the processed information of employee's data in the c:/Thien/main.db."
-Correct description: "Store the processed information of employee's data in the c:/Thien/main.db."
+Original: "Store the processed information of employee's data in the c:/data/main.db."
+Correct description: "Store the processed information of employee's data in the c:/data/main.db."
 config:
   operation: null
-  destination: "c:/Thien/main.db"
-  data: "the processed information of employee's data"   # hoặc null nếu bạn coi là vẫn chưa đủ cụ thể
+  destination: "c:/data/main.db"
+  data: "the processed information of employee's data"   # or null if considered insufficiently specific
 """
 
 
@@ -387,23 +373,7 @@ config:
 # 3. LLM CONFIGURATION
 # ============================================================
 
-# mapping_llm = LLM(
-#     model=os.getenv(
-#         "LLM_MODEL",
-#         "openai/openai/gpt-oss-20b"
-#     ),
-#     api_key=groq_api_key,
-#     base_url=os.getenv(
-#         "GROQ_BASE_URL",
-#         "https://api.groq.com/openai/v1"
-#     )
-# )
-
-mapping_llm = LLM(
-    model=openai_model,
-    api_key= openai_api_key,
-    base_url=openai_baseurl
-)
+mapping_llm = get_llm()
 
 def strip_markdown_code_fence(response_text: str) -> str:
     """Remove Markdown code fences from the LLM response."""

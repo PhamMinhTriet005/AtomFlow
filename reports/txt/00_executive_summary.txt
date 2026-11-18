@@ -1,0 +1,42 @@
+==============================================================================================================
+                         ATOMFLOW BENCHMARK: EXECUTIVE SUMMARY & STATISTICAL OVERVIEW                         
+==============================================================================================================
+Model: openai.gpt-oss-120b | Passes: 5 (R=5) | Timestamp: 2026-11-18 18:03:54
+Scope: Evaluation strictly focused on Requirement Engineering (Completeness Detection and Semantic Preservation Verification). CodeGen implementation is excluded from evaluation per study scope.
+
+[ACADEMIC NOTATION]
+  (^) Higher is better | (v) Lower is better | *VAL* Bold indicates best in column
+
+==============================================================================================================
+1. SEMANTIC PRESERVATION SUMMARY (N = 60 Prompt Pairs, R = 5 Passes)
+==============================================================================================================
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+| Evaluated System |  Accuracy (^) | Precision (^) |   Recall (^)  |  F1 Score (^) |   TP (^)  |   TN (^)  |   FP (v)  |   FN (v)  |  FPR (v)  |  Latency (v)   |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+| CosineSimilarity | 45.0% +- 0.0% | 43.5% +- 0.0% | 74.1% +- 0.0% | 54.8% +- 0.0% | 20.0 / 27 | 7.0 / 33  | 26.0 / 33 | 7.0 / 27  |   78.8%   | *0.032s +- 0.002s* |
+| AtomFlow (ours)  | *98.3% +- 0.0%* | *100.0% +- 0.0%* | *96.3% +- 0.0%* | *98.1% +- 0.0%* |*26.0 / 27*|*33.0 / 33*|* 0.0 / 33*|* 1.0 / 27*|  * 0.0% * | 14.17s +- 0.14s |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+Core Finding: Dense vector similarity fails on negations (78.8% FPR), while AtomFlow achieves 98.3% accuracy and 0.0% FPR.
+
+==============================================================================================================
+2. REQUIREMENT COMPLETENESS SUMMARY (N = 100 Prompts, R = 5 Passes)
+==============================================================================================================
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+| Evaluated System |  Accuracy (^) | Precision (^) |   Recall (^)  |  F1 Score (^) |   TP (^)  |   TN (^)  |   FP (v)  |   FN (v)  |  Latency (v)   |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+| LLM only         | 70.4% +- 0.5% | 70.2% +- 0.3% | 70.8% +- 1.1% | 70.5% +- 0.7% | 35.4 / 50 | 35.0 / 50 | 15.0 / 50 | 14.6 / 50 | *2.12s +- 0.05s* |
+| Ra1-5            | 58.0% +- 0.0% | 66.7% +- 0.0% | 32.0% +- 0.0% | 43.2% +- 0.0% | 16.0 / 50 | 42.0 / 50 | 8.0 / 50  | 34.0 / 50 | 4.85s +- 0.05s |
+| AtomFlow (ours)  | *93.0% +- 0.0%* | *92.2% +- 0.0%* | *94.0% +- 0.0%* | *93.1% +- 0.0%* |*47.0 / 50*|*46.0 / 50*|* 4.0 / 50*|* 3.0 / 50*| 6.27s +- 0.10s |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+Core Finding: Action Schema decomposition gives AtomFlow 93.0% accuracy and 94.0% recall, eliminating zero-shot hallucinations.
+Note: TP, TN, FP, FN report mean counts across 5 passes. For LLM only, mean TP (35.4) + mean TN (35.0) = 70.4 / 100 = 70.4% Accuracy (Run #1 was 36/35/15/14).
+
+==============================================================================================================
+MODULAR REPORT FILES INDEX
+==============================================================================================================
+  00_executive_summary.txt              : This executive summary and key comparison tables
+  01_semantic_preservation.txt          : Semantic Preservation analysis, Table 1, Discussion, Table 2 (Multi-run)
+  02_semantic_dataset_60_pairs.txt      : Complete granular dataset listing for all 60 RPA prompt pairs
+  03_requirement_completeness.txt       : Requirement Completeness analysis, Table 3, Discussion, Table 4 (Multi-run)
+  04_completeness_dataset_100_prompts.txt: Complete granular dataset listing for all 100 requirement prompts
+  experiment_report.html                : Full interactive web report with search filtering & collapsible tables

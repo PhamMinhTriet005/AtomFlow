@@ -1,24 +1,10 @@
-
 import ast
-import os
 import re
 
-from crewai import LLM
-from dotenv import load_dotenv
+from llm_config import get_llm
 
-load_dotenv()
+llm = get_llm(temperature=0.3)
 
-api_key = os.getenv("GROQ_API_KEY")
-
-if not api_key:
-    raise ValueError("GROQ_API_KEY is not configured in the .env file.")
-
-llm = LLM(
-    model="openai/openai/gpt-oss-20b",
-    api_key=api_key,
-    base_url="https://api.groq.com/openai/v1",
-    temperature=0.3,
-)
 
 def generate_code(contents_prompt: str) -> str:
     final_prompt = (
@@ -31,10 +17,10 @@ def generate_code(contents_prompt: str) -> str:
 
     response_text = llm.call(final_prompt)
     if not isinstance(response_text, str):
-        raise TypeError("Groq returned a non-text response instead of Python code.")
+        raise TypeError("The GPT model returned a non-text response instead of Python code.")
 
     if not response_text or not response_text.strip():
-        raise ValueError("Groq returned an empty response instead of Python code.")
+        raise ValueError("The GPT model returned an empty response instead of Python code.")
 
     code_blocks = re.findall(
         r"```(?:python|py)?\s*\n(.*?)```",
@@ -55,8 +41,8 @@ def generate_code(contents_prompt: str) -> str:
 
     if syntax_error is not None:
         raise ValueError(
-            "Groq's response did not contain valid Python code. "
+            "The GPT model's response did not contain valid Python code. "
             f"Syntax error on line {syntax_error.lineno}: {syntax_error.msg}"
         ) from syntax_error
 
-    raise ValueError("Groq's response did not contain a Python code block.")
+    raise ValueError("The GPT model's response did not contain a Python code block.")

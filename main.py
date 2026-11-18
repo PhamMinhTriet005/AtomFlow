@@ -1,65 +1,91 @@
-import asyncio
+"""Main Entry Point for RPA Code Harvester.
+
+Executes the Iterative Framework Pipeline:
+User Prompt (P0) -> Check (Completeness & Semantics)
+  - If PASS -> print PASS -> CodeGen Block
+  - If FAIL -> Augment P0 -> P1 -> Double Check (Completeness & Semantics)
+      - If PASS -> print PASS -> CodeGen Block
+      - If FAIL -> Augment P1 -> P2 ... (Loop)
+"""
+
+import argparse
+import sys
 from pathlib import Path
-from typing import Dict, List
 
-from augmented_prompt import augment_prompt
-from code_split import extract_all_functions
-from essemble_streaming import Essemble_Multi_Stream
-from rpa_code_generate import RPA_Code_Generate
+from pipeline import run_framework_pipeline
 
-
-GITHUB_REPO = "https://github.com/ThienNguyen0410/Test_Harvester.git"
-FUNCTIONS_FILE = Path(__file__).with_name("test.py")
+RPA_OUTPUT_FILE = Path("rpa_code.py")
+SAMPLE_TEST_FILE = Path("test.py")
 
 
-def print_ranking_table(ranking_table: List[Dict]) -> None:
-    if not ranking_table:
-        print("\nNo suitable functions found to rank.")
-        return
+def load_reference_code() -> str:
+    """Load sample code from test.py or rpa_code.py if available."""
+    if SAMPLE_TEST_FILE.exists():
+        try:
+            return SAMPLE_TEST_FILE.read_text(encoding="utf-8")
+        except Exception:
+            pass
+    return ""
 
-    print("\n===== RANKING TABLE =====")
-    for rank, result in enumerate(ranking_table, start=1):
-        print(
-            f"\n--- Rank {rank} | "
-            f"Similarity: {result['similarity']:.4f} | "
-            f"Stream: {result['stream']} ---"
-        )
-        print(result["function"])
-        # if "generated_function" in result:
-        #     print("\nCorresponding generated function:")
-        #     print(result["generated_function"])
+
+def append_to_rpa_library(code: str, file_path: Path = RPA_OUTPUT_FILE) -> None:
+    """Append verified RPA function to the target library."""
+    try:
+        content = f"\n\n# --- Automatically Generated RPA Function ---\n{code.strip()}\n"
+        with open(file_path, "a", encoding="utf-8") as f:
+            f.write(content)
+        print(f"✅ Successfully appended generated function to {file_path.name}")
+    except Exception as e:
+        print(f"⚠️ Could not write to {file_path}: {e}")
 
 
 def main() -> None:
-    user_prompt = input("Enter a prompt: ").strip()
+    parser = argparse.ArgumentParser(
+        description="RPA Code Harvester: Iterative Prompt Validation, Augmentation, and Code Generation."
+    )
+    parser.add_argument(
+        "--prompt", "-p",
+        type=str,
+        help="Input user prompt describing the RPA task."
+    )
+    parser.add_argument(
+        "--max-iterations", "-m",
+        type=int,
+        default=3,
+        help="Maximum augmentation attempts (default: 3)."
+    )
+    parser.add_argument(
+        "--save",
+        action="store_true",
+        help="Automatically append the generated code to rpa_code.py."
+    )
+
+    args = parser.parse_args()
+
+    user_prompt = args.prompt
     if not user_prompt:
-        raise ValueError("The prompt cannot be empty.")
+        print("=" * 60)
+        print("🤖 RPA Code Harvester - Iterative Framework Pipeline")
+        print("=" * 60)
+        user_prompt = input("Enter your automation prompt: ").strip()
 
-    functions = extract_all_functions(str(FUNCTIONS_FILE))
-    if not functions:
-        raise RuntimeError(f"No functions found in {FUNCTIONS_FILE}.")
+    if not user_prompt:
+        print("❌ Error: The prompt cannot be empty.", file=sys.stderr)
+        sys.exit(1)
 
-    print("\nAugmenting prompt...")
-    augmented_prompt = augment_prompt(user_prompt, GITHUB_REPO)
-    print("\n===== AUGMENTED PROMPT =====")
-    print(augmented_prompt)
+    reference_code = load_reference_code()
 
-    stream_runner = Essemble_Multi_Stream(
-        augmented_prompt=augmented_prompt,
-        functions=functions,
-        ranking_table=[],
+    # Execute the framework flow
+    result = run_framework_pipeline(
+        prompt=user_prompt,
+        prompt_id="USER-PROMPT",
+        max_iterations=args.max_iterations,
+        verbose=True,
+        reference_code=reference_code
     )
-    ranking_table = asyncio.run(stream_runner.run_all())
-    print_ranking_table(ranking_table)
 
-    print("\nGenerating RPA code...")
-    code_generator = RPA_Code_Generate(
-        augmented_prompt=augmented_prompt,
-        ranking_table=ranking_table,
-    )
-    generated_code = code_generator.RPA_generate_code()
-    print("\n===== GENERATED RPA CODE =====")
-    print(generated_code)
+    if result.is_code_valid and (args.save or input("\nSave generated function to rpa_code.py? (y/N): ").strip().lower() == "y"):
+        append_to_rpa_library(result.generated_code)
 
 
 if __name__ == "__main__":

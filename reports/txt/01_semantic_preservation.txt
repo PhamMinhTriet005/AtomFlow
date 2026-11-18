@@ -1,0 +1,39 @@
+==============================================================================================================
+                       SEMANTIC PRESERVATION VERIFICATION ON RPA PROMPT PAIRS (N = 60)                        
+                         Comparative Benchmark: CosineSimilarity vs. AtomFlow (Ours)                          
+==============================================================================================================
+Evaluation across 60 RPA prompt pairs (27 Consistent/Preserved, 33 Contradicted/Eliminated/Mixed).
+- AtomFlow (ours) Accuracy: 98.3% (59/60 correct; 1 FN on Pair 32)
+- CosineSimilarity Accuracy: 45.0% (27/60 correct)
+- CosineSimilarity Contradiction FPR: 78.8% (26 of 33 bad pairs falsely passed)
+- AtomFlow Contradiction FPR: 0.0% (0 of 33 bad pairs falsely passed - 0% error!)
+
+Table 1: Semantic Preservation Verification Benchmark across RPA Prompt Pairs (N = 60, R = 5)
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+| Evaluated System |  Accuracy (^) | Precision (^) |   Recall (^)  |  F1 Score (^) |   TP (^)  |   TN (^)  |   FP (v)  |   FN (v)  |  FPR (v)  |  Latency (v)   |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+| CosineSimilarity | 45.0% +- 0.0% | 43.5% +- 0.0% | 74.1% +- 0.0% | 54.8% +- 0.0% | 20.0 / 27 | 7.0 / 33  | 26.0 / 33 | 7.0 / 27  |   78.8%   | *0.032s +- 0.002s* |
+| AtomFlow (ours)  | *98.3% +- 0.0%* | *100.0% +- 0.0%* | *96.3% +- 0.0%* | *98.1% +- 0.0%* |*26.0 / 27*|*33.0 / 33*|* 0.0 / 33*|* 1.0 / 27*|  * 0.0% * | 14.17s +- 0.14s |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+* Note: Values report empirical Mean +- Std Dev across passes (R = 5). TP, TN, FP, FN report mean counts across passes.
+
+[RESEARCH PAPER DISCUSSION: SEMANTIC INVARIANCE VS. VECTOR PROXIMITY]
+In semantic preservation verification, the decisive failure mode of dense representation models
+is false equivalence on negated actions. While CosineSimilarity achieves superior latency (0.032s),
+it yields an unacceptable Contradiction False Positive Rate of 78.8% (passing 26 out of 33 contradicted
+or eliminated operations due to high surface lexical token overlap). In contrast, AtomFlow (ours)
+achieves the superior score across every semantic quality dimension: 98.3% Accuracy, 100.0% Precision,
+and 0.0% FPR, proving that multi-agent action decomposition is required to reliably verify semantic invariance.
+
+Table 2: Multi-Run Empirical Stability for Semantic Preservation across 5 Independent Passes
++----------+---------------+---------------+---------------+---------------+---------------+---------------+
+| Run ID   | Cosine Acc(^) | Cosine FPR(v) | Cosine Lat(v) | AtomFlow Acc^ | AtomFlow FPRv | AtomFlow Latv |
++----------+---------------+---------------+---------------+---------------+---------------+---------------+
+| Run #1   | 45.0% (27/60) | 78.8% (26/33) |    *0.031s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.15s     |
+| Run #2   | 45.0% (27/60) | 78.8% (26/33) |    *0.034s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.38s     |
+| Run #3   | 45.0% (27/60) | 78.8% (26/33) |    *0.032s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.02s     |
+| Run #4   | 45.0% (27/60) | 78.8% (26/33) |    *0.033s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.22s     |
+| Run #5   | 45.0% (27/60) | 78.8% (26/33) |    *0.030s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.10s     |
++----------+---------------+---------------+---------------+---------------+---------------+---------------+
+
+Note: Detailed prompt-by-prompt records for all 60 pairs are available in: 02_semantic_dataset_60_pairs.txt

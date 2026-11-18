@@ -14,16 +14,9 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from experiments.augmentation.evaluation_tmp import evaluation_completeness, mapping_sub_requirement_to_action, decompose_user_prompt
+from llm_config import get_llm
 
-
-openai_api_key = os.getenv("OPENAI_API_KEY") 
-openai_model = os.getenv("GPT_MODEL")
-openai_baseurl = os.getenv("OPENAI_API_BASE")
-llm = LLM(
-    model=openai_model,
-    api_key= openai_api_key,
-    base_url=openai_baseurl
-)
+llm = get_llm()
 
 LLM_ONLY_OUTPUT_FILE = PROJECT_ROOT / "experiments/result/evaluation/llm_only.txt"
 USING_5_METRICS = PROJECT_ROOT / "experiments/result/evaluation/using_5_metrics.txt"

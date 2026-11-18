@@ -5,27 +5,13 @@ import os
 import csv
 import re
 from pathlib import Path
-from dotenv import load_dotenv
-from crewai import LLM
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from agents.RD_Agent import RD_Agent
-
-
-load_dotenv()
-
-groq_api_key = os.getenv("GROQ_API_KEY")
-
-if not groq_api_key:
-    raise ValueError("GROQ_API_KEY is not configured in the .env file.")
-
-openai_api_key = os.getenv("OPENAI_API_KEY") 
-openai_model = os.getenv("GPT_MODEL")
-openai_baseurl = os.getenv("OPENAI_API_BASE")
+from llm_config import get_llm
 """
 This module is used to evaluate the completeness of the user prompt.
 """
@@ -472,12 +458,12 @@ Insufficient: "If the order is eligible, apply the discount."
 
 7. DATA_STORAGE
 ---------------
-Requirement: "Insert the employee record into the employees table in c:/Thien/main.db."
+Requirement: "Insert the employee record into the employees table in c:/data/main.db."
 → action_type: DATA_STORAGE
 config:
   operation: "INSERT"
   destination:
-    system: "database at c:/Thien/main.db"
+    system: "database at c:/data/main.db"
     object: "employees table"
   data:
     source: "employee record"
@@ -556,17 +542,17 @@ Insufficient: "If an error occurs, use a fallback."
 
 
 BAD EXAMPLE (What you must NOT do):
-Original: "Store the processed information of employee's data in the c:/Thien/main.db."
+Original: "Store the processed information of employee's data in the c:/data/main.db."
 Wrong description: "Store processed employee data into the specified database"
 → This is incorrect because it paraphrases and loses original wording.
 
 GOOD EXAMPLE:
-Original: "Store the processed information of employee's data in the c:/Thien/main.db."
-Correct description: "Store the processed information of employee's data in the c:/Thien/main.db."
+Original: "Store the processed information of employee's data in the c:/data/main.db."
+Correct description: "Store the processed information of employee's data in the c:/data/main.db."
 config:
   operation: null
   destination:
-    system: "c:/Thien/main.db"
+    system: "c:/data/main.db"
     object: null
   data:
     source: "the processed information of employee's data"
@@ -577,23 +563,7 @@ config:
 # 3. LLM CONFIGURATION
 # ============================================================
 
-# mapping_llm = LLM(
-#     model=os.getenv(
-#         "LLM_MODEL",
-#         "openai/openai/gpt-oss-20b"
-#     ),
-#     api_key=groq_api_key,
-#     base_url=os.getenv(
-#         "GROQ_BASE_URL",
-#         "https://api.groq.com/openai/v1"
-#     )
-# )
-
-mapping_llm = LLM(
-    model=openai_model,
-    api_key= openai_api_key,
-    base_url=openai_baseurl
-)
+mapping_llm = get_llm()
 
 def strip_markdown_code_fence(response_text: str) -> str:
     """Remove Markdown code fences from the LLM response."""

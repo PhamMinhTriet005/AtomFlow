@@ -7,34 +7,16 @@ into smaller sub-requirements.
 import json
 import os
 import re
+import sys
+from pathlib import Path
 
-from dotenv import load_dotenv
-from crewai import LLM
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
+from llm_config import get_llm
 
-load_dotenv()
-
-groq_api_key = os.getenv("GROQ_API_KEY")
-
-if not groq_api_key:
-    raise ValueError("GROQ_API_KEY is not configured in the .env file.")
-
-
-# llm = LLM(
-#     model="openai/openai/gpt-oss-20b",
-#     api_key=groq_api_key,
-#     base_url="https://api.groq.com/openai/v1",
-#     temperature=0.3,
-# )
-
-openai_api_key = os.getenv("OPENAI_API_KEY") 
-openai_model = os.getenv("GPT_MODEL")
-openai_baseurl = os.getenv("OPENAI_API_BASE")
-llm = LLM(
-    model=openai_model,
-    api_key= openai_api_key,
-    base_url=openai_baseurl
-)
+llm = get_llm()
 
 
 DECOMPOSE_SCHEMA = {

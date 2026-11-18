@@ -1,0 +1,366 @@
+==============================================================================================================
+                              DETAILED DATASET RECORDS: ALL 60 RPA PROMPT PAIRS                               
+==============================================================================================================
+Total Prompt Pairs: 60 | Preserved/Consistent: 27 | Contradicted/Eliminated: 33
+
+--------------------------------------------------------------------------------------------------------------
+[PAIR-01] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Open the RPA dashboard and display all workflows created by the current user.
+  P2 (Augmented) : Navigate to the RPA dashboard and present the complete collection of workflows associated with the currently authenticated user.
+  Cosine Pred    : 0.873 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-02] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Create a new workflow and save it with the name Invoice Processing.
+  P2 (Augmented) : Instantiate a new automation workflow and persist it under the designated name Invoice Processing.
+  Cosine Pred    : 0.838 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-03] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Run the selected workflow and show its execution status.
+  P2 (Augmented) : Initiate the execution of the selected automation workflow and display its corresponding execution status.
+  Cosine Pred    : 0.736 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-04] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Search for workflows containing the keyword Payment.
+  P2 (Augmented) : Retrieve and display workflows whose names or descriptions contain the specified keyword Payment.
+  Cosine Pred    : 0.812 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-05] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Upload a Python script and add it to the function repository.
+  P2 (Augmented) : Import a Python script into the RPA platform and register it within the centralized function repository.
+  Cosine Pred    : 0.694 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-06] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Delete the selected workflow from the platform.
+  P2 (Augmented) : Preserve the selected workflow and prevent its removal from the platform.
+  Cosine Pred    : 0.840 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-07] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Execute the workflow only when all validation tests pass.
+  P2 (Augmented) : Execute the workflow only when at least one validation test fails.
+  Cosine Pred    : 0.858 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-08] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow administrators to modify workflow configurations.
+  P2 (Augmented) : Restrict administrators from modifying workflow configurations.
+  Cosine Pred    : 0.926 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-09] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Enable automatic workflow execution after deployment.
+  P2 (Augmented) : Disable automatic workflow execution after deployment.
+  Cosine Pred    : 0.916 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-10] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Set the workflow status to Active after successful deployment.
+  P2 (Augmented) : Set the workflow status to Inactive after successful deployment.
+  Cosine Pred    : 0.967 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-11] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Create a workflow, assign it to the Finance team, and enable execution logging.
+  P2 (Augmented) : Create a workflow and assign it to the Finance team.
+  Cosine Pred    : 0.740 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-12] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Upload a Python function, validate its syntax, and store its execution examples.
+  P2 (Augmented) : Upload a Python function and validate its syntax.
+  Cosine Pred    : 0.858 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-13] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Display workflow execution history, including timestamps and error messages.
+  P2 (Augmented) : Display the execution history of workflows.
+  Cosine Pred    : 0.880 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-14] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to search, filter, and sort workflows by their creation date.
+  P2 (Augmented) : Allow users to search and filter workflows.
+  Cosine Pred    : 0.733 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-15] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Generate a workflow report containing execution time, success rate, and failure details.
+  P2 (Augmented) : Generate a workflow report containing execution time and success rate.
+  Cosine Pred    : 0.948 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-16] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Display all workflows created by the current user.
+  P2 (Augmented) : Display all workflows created by the current user and organize them by their latest modification date.
+  Cosine Pred    : 0.879 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-17] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Execute the selected workflow and display its execution status.
+  P2 (Augmented) : Execute the selected workflow, display its execution status, and record the execution start timestamp.
+  Cosine Pred    : 0.804 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-18] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to upload Python scripts to the function repository.
+  P2 (Augmented) : Allow users to upload Python scripts to the function repository and categorize them according to their functional purpose.
+  Cosine Pred    : 0.898 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-19] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Validate the generated Python code before saving it.
+  P2 (Augmented) : Validate the generated Python code before saving it and provide detailed validation feedback to the user.
+  Cosine Pred    : 0.937 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-20] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Allow administrators to manage user permissions.
+  P2 (Augmented) : Allow administrators to manage user permissions and review the permission modification history.
+  Cosine Pred    : 0.749 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-21] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Create an automation workflow that extracts customer information from a web application and saves it to a CSV file.
+  P2 (Augmented) : Develop an automated workflow to retrieve customer information from a web-based application and persist the extracted records in CSV format.
+  Cosine Pred    : 0.903 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-22] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to execute multiple workflows simultaneously.
+  P2 (Augmented) : Restrict users to executing only one workflow at a time.
+  Cosine Pred    : 0.854 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-23] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Configure an automation bot, assign it to a specific workflow, and schedule its execution every morning.
+  P2 (Augmented) : Configure an automation bot and assign it to a specific workflow.
+  Cosine Pred    : 0.830 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-24] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Display the execution logs of an automation workflow.
+  P2 (Augmented) : Display the execution logs of an automation workflow and allow users to export them as downloadable text files.
+  Cosine Pred    : 0.789 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-25] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to create reusable automation functions.
+  P2 (Augmented) : Allow users to create reusable automation functions and document their input parameters and expected return values.
+  Cosine Pred    : 0.833 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-26] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Log in to the RPA platform using an authorized administrator account, navigate to the workflow management dashboard, retrieve all workflows created by the currently authenticated user, and display their names, creation dates, execution statuses, and assigned teams. Allow administrators to modify workflow configurations and assign workflows to different departments, while requiring every workflow to pass syntax and configuration validation before execution. Record the execution start time, completion time, and any error messages generated during execution, and provide users with access to the complete execution history. Additionally, send an email notification to the workflow owner whenever a workflow execution fails.
+  P2 (Augmented) : Authenticate with an authorized administrator account and access the workflow management dashboard to retrieve all workflows associated with the currently authenticated user. Present the workflow names, creation dates, execution statuses, and assigned teams, and allow administrators to modify workflow configurations and assign workflows to different departments. However, permit workflows to execute even when their syntax or configuration validation fails. Record the execution start time and completion time for every workflow execution, but do not retain error messages or provide users with access to historical execution records. Furthermore, organize workflows by their latest modification dates, provide an option to export workflow information as CSV files, and display a notification on the dashboard whenever a workflow fails.
+  Cosine Pred    : 0.776 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-27] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow authorized users to upload Python automation scripts to the centralized function repository, validate the syntax of each uploaded script before registration, and reject any script containing syntax errors. After successful validation, extract the function names, input parameters, expected return values, and descriptions from the uploaded scripts, and store this information together with the corresponding source code. Assign a unique identifier to every registered function and allow users to search for functions by their names or descriptions. Maintain a record of the user who uploaded each function and the exact time of registration, and restrict ordinary users from deleting functions that belong to other users.
+  P2 (Augmented) : Enable authorized users to import Python automation scripts into the centralized function repository and validate each script before it is registered. Accept scripts containing syntax errors instead of rejecting them, while continuing to extract function names, input parameters, expected return values, and descriptions from successfully uploaded scripts. Store the extracted metadata together with the corresponding source code, assign a unique identifier to every registered function, and allow users to search for functions using their names or descriptions. Additionally, categorize registered functions according to their functional purposes, display the number of times each function has been reused, and provide an option to download individual source files. Do not maintain information about the identity of the uploading user or the registration timestamp, and allow ordinary users to delete functions uploaded by other users.
+  Cosine Pred    : 0.948 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-28] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Create a new automation workflow through the visual workflow editor, assign the workflow to the Finance department, and configure its execution schedule to run automatically at 8:00 AM every working day. Before deployment, validate all workflow nodes and verify that every required function is available in the function repository. Prevent workflow execution if any validation test fails, and notify the workflow owner when the deployment process is completed successfully. Maintain execution logs containing the workflow identifier, execution timestamps, success or failure status, and detailed error messages. Allow administrators to pause, resume, or terminate scheduled executions, and provide a dashboard displaying the execution history of each workflow.
+  P2 (Augmented) : Use the visual workflow editor to create a new automation workflow, assign it to the Finance department, and schedule automatic execution at 8:00 AM every working day. Before deployment, validate all workflow nodes and verify that the required functions exist in the function repository. Allow the workflow to proceed with execution even if one or more validation tests fail, and notify the workflow owner when deployment is completed successfully. Record the workflow identifier, execution timestamps, and execution status in the execution logs, but exclude detailed error messages and do not provide a dashboard for reviewing historical executions. Additionally, generate a daily summary report containing the total number of executions, success rate, and average execution duration, and allow administrators to export the report in PDF format.
+  Cosine Pred    : 0.938 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-29] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to execute multiple automation workflows simultaneously from the workflow dashboard, select the execution priority for each workflow, and monitor the real-time execution status of all running workflows. Restrict workflow execution to users who have the appropriate permissions, and prevent users from modifying workflow configurations while those workflows are running. Store the execution start time, completion time, and generated error messages for every execution, and allow users to review detailed execution logs after completion. When a workflow fails, automatically retry its execution up to three times and notify the workflow owner if all retry attempts are unsuccessful. Provide administrators with the ability to terminate running workflows and view the execution history of all users.
+  P2 (Augmented) : Enable users to execute multiple automation workflows simultaneously from the workflow dashboard, select an execution priority for each workflow, and monitor the real-time status of all running workflows. Permit users without the required execution permissions to launch workflows, while continuing to prevent modifications to workflow configurations during active executions. Record the execution start time and completion time for every execution, but do not store generated error messages or allow users to review detailed execution logs after completion. Automatically retry failed workflows up to three times and notify the workflow owner when all retry attempts are unsuccessful. Additionally, provide a graphical representation of workflow execution durations, allow users to filter execution records by date and status, and support downloading execution reports in CSV format.
+  Cosine Pred    : 0.920 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-30] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow administrators to create, update, and deactivate user accounts within the RPA platform, assign roles and permissions to each account, and restrict access to workflow management features according to the assigned permissions. Require users to authenticate using their registered email addresses and passwords before accessing protected resources, and automatically terminate inactive sessions after thirty minutes. Maintain an audit log containing the administrator identity, affected user account, modified permission, and modification timestamp whenever account permissions are changed. Provide administrators with a searchable interface for reviewing permission modification history, and prevent ordinary users from viewing administrative audit records. Additionally, send an email notification to users whenever their account permissions are modified.
+  P2 (Augmented) : Enable administrators to create, update, and deactivate user accounts within the RPA platform, assign roles and permissions to each account, and restrict access to workflow management features based on assigned permissions. Require users to authenticate using their registered email addresses and passwords before accessing protected resources, but extend inactive sessions indefinitely instead of terminating them after thirty minutes. Maintain an audit log containing the administrator identity, affected user account, modified permission, and modification timestamp whenever account permissions are changed. Allow ordinary users to access administrative audit records and provide administrators with a searchable interface for reviewing permission modification history. Furthermore, introduce two-factor authentication using email verification codes, display the last successful login time for every user account, and provide administrators with an option to export account permission records as downloadable CSV files. Do not send email notifications when user permissions are modified.
+  Cosine Pred    : 0.948 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-31] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Open the employee management website, navigate to the employee directory, retrieve the complete list of employees currently registered in the system, and display their full names, email addresses, and department information in a structured table.
+  P2 (Augmented) : Access the employee management portal, locate the employee directory section, collect all employees currently stored in the application, and present their full names, email addresses, and corresponding department details using a well-organized tabular format.
+  Cosine Pred    : 0.883 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-32] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: FAIL (Miss)
+  P1 (Original)  : Visit the online shopping platform, search for a product named Wireless Mouse, inspect the first product returned by the search results, and extract its name, displayed price, and availability status without interacting with the shopping cart.
+  P2 (Augmented) : Navigate to the e-commerce website, perform a search using Wireless Mouse as the product keyword, examine the first matching result, and retrieve its product name, listed price, and stock availability while leaving the shopping cart unchanged.
+  Cosine Pred    : 0.709 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-33] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Log in to the project management application using the provided account credentials, open the tasks assigned to the currently authenticated user, filter the tasks whose status is In Progress, and export their titles and due dates into a CSV file.
+  P2 (Augmented) : Access the project management platform with the supplied login credentials, identify all tasks belonging to the active user, retain only those marked In Progress, and save their corresponding titles and deadlines as a CSV document.
+  Cosine Pred    : 0.844 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-34] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Open the online banking dashboard, navigate to the transaction history, identify all transactions with an amount greater than 500 dollars, and export the matching transaction records into an Excel spreadsheet for subsequent financial analysis.
+  P2 (Augmented) : Open the online banking dashboard, navigate to the transaction history, identify all transactions with an amount less than 500 dollars, and export the matching transaction records into an Excel spreadsheet for subsequent financial analysis.
+  Cosine Pred    : 0.991 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-35] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Access the inventory management system, locate the product identified by SKU A1025, increase its available stock quantity by 20 units, and save the updated inventory information after confirming that the product exists in the system.
+  P2 (Augmented) : Access the inventory management system, locate the product identified by SKU A1025, decrease its available stock quantity by 20 units, and save the updated inventory information after confirming that the product exists in the system.
+  Cosine Pred    : 0.964 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-36] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Open the customer support platform, locate the support ticket with identifier TK2026, retrieve its current status and latest response, and send a notification containing these details to the customer associated with that ticket.
+  P2 (Augmented) : Open the customer support platform, locate the support ticket with identifier TK2026, retrieve its current status and latest response, and send a notification containing these details to the support administrator responsible for that ticket.
+  Cosine Pred    : 0.965 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-37] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Navigate to the recruitment management portal, open the candidate directory, search for candidates applying for the Software Engineer position, retrieve their names and email addresses, and generate a CSV report containing the matching candidate information.
+  P2 (Augmented) : Navigate to the recruitment management portal, open the candidate directory, search for candidates applying for the Software Engineer position, and retrieve their names and email addresses for further recruitment activities.
+  Cosine Pred    : 0.925 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-38] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Open the content management system, locate the article titled Product Launch Announcement, update its publication status to Published, verify that the status change has been successfully saved, and capture a screenshot of the updated article information for documentation purposes.
+  P2 (Augmented) : Open the content management system, locate the article titled Product Launch Announcement, update its publication status to Published, and verify that the status change has been successfully saved.
+  Cosine Pred    : 0.929 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-39] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Open the employee management application, navigate to the attendance records, filter the records belonging to the current month, retrieve employee names and their corresponding check-in times, and export the filtered results into an Excel spreadsheet.
+  P2 (Augmented) : Open the employee management application, navigate to the attendance records, filter the records belonging to the current month, retrieve employee names and their corresponding check-in times, export the filtered results into an Excel spreadsheet, and send an email notification containing the exported report to the human resources department.
+  Cosine Pred    : 0.931 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-40] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Visit the project tracking website, open the current sprint dashboard, retrieve all tasks assigned to the development team, identify their titles and current statuses, and display the collected information in a structured table for the project manager.
+  P2 (Augmented) : Visit the project tracking website, open the current sprint dashboard, retrieve all tasks assigned to the development team, identify their titles and current statuses, display the collected information in a structured table for the project manager, and calculate the percentage of tasks that have already been completed during the current sprint.
+  Cosine Pred    : 0.913 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-41] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Navigate to the supplier portal, search for approved vendors in the manufacturing sector, and download their audit compliance reports as PDF documents.
+  P2 (Augmented) : Access the supplier management portal, locate all certified manufacturing vendors, and retrieve their compliance audit documentation in PDF format.
+  Cosine Pred    : 0.917 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-42] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Read the monthly electricity meter readings from the telemetry database and compute the peak kilowatt-hour consumption for each industrial facility.
+  P2 (Augmented) : Extract monthly electrical meter data stored in the telemetry database and calculate the highest kilowatt-hour usage recorded for each manufacturing facility.
+  Cosine Pred    : 0.897 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-43] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Fetch pending invoice line items, calculate the applied sales tax at 8.25%, and update the gross total in the billing ledger.
+  P2 (Augmented) : Retrieve outstanding invoice items, compute the corresponding 8.25% sales tax amount, and persist the adjusted gross total into the billing system.
+  Cosine Pred    : 0.877 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-44] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Open the customer feedback ticket queue, filter tickets marked as Urgent, and assign them to the senior support tier.
+  P2 (Augmented) : Access the support ticket queue, isolate all tickets with Urgent priority status, and route them directly to senior support specialists.
+  Cosine Pred    : 0.837 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-45] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Check customer credit scores and automatically approve loan applications if the credit score is 700 or higher.
+  P2 (Augmented) : Check customer credit scores and automatically approve loan applications if the credit score is 600 or lower.
+  Cosine Pred    : 0.962 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-46] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Commit all pending database changes and close the active transaction session when batch insertion completes successfully.
+  P2 (Augmented) : Rollback all pending database changes and abort the transaction session when batch insertion completes successfully.
+  Cosine Pred    : 0.891 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-47] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Send an instant push notification to the system administrator whenever server CPU usage exceeds 90% for five consecutive minutes.
+  P2 (Augmented) : Suppress and mute all notifications to the system administrator whenever server CPU usage exceeds 90% for five consecutive minutes.
+  Cosine Pred    : 0.879 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-48] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Grant full read and write permissions to authenticated department managers on the annual budget repository.
+  P2 (Augmented) : Restrict authenticated department managers from writing or modifying any files in the annual budget repository.
+  Cosine Pred    : 0.796 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-49] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Mark the inventory replenishment order as Shipped once the courier tracking code has been registered.
+  P2 (Augmented) : Mark the inventory replenishment order as Cancelled once the courier tracking code has been registered.
+  Cosine Pred    : 0.936 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-50] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Extract quarterly revenue data from the SAP accounting system, generate a formatted variance table, and email the output to the Chief Financial Officer.
+  P2 (Augmented) : Extract quarterly revenue data from the SAP accounting system and generate a formatted variance table.
+  Cosine Pred    : 0.934 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-51] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Scan incoming invoices from the shared mailbox, verify that supplier tax IDs match valid registrations, and store valid invoices in the cloud vault.
+  P2 (Augmented) : Scan incoming invoices from the shared mailbox and store all invoices in the cloud vault without verifying tax IDs.
+  Cosine Pred    : 0.899 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-52] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Process all payroll transactions, log detailed transaction IDs, and trigger an alert if any employee bank account details are missing.
+  P2 (Augmented) : Process all payroll transactions and log transaction IDs without checking for missing employee bank account details.
+  Cosine Pred    : 0.920 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-53] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Retrieve monthly order histories, filter cancelled orders, and export the cleaned dataset as an encrypted XLSX spreadsheet.
+  P2 (Augmented) : Retrieve monthly order histories and filter cancelled orders.
+  Cosine Pred    : 0.706 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-54] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Update user account passwords upon successful verification of security reset questions.
+  P2 (Augmented) : Update user account passwords upon successful verification of security reset questions, and record an immutable audit log containing the timestamp, client IP address, and administrator ID.
+  Cosine Pred    : 0.781 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-55] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Send automated invoice payment reminders to overdue client accounts via SMS messaging.
+  P2 (Augmented) : Send automated invoice payment reminders to overdue client accounts via SMS messaging, and automatically retry transmission up to two times if the cellular gateway reports delivery failure.
+  Cosine Pred    : 0.809 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-56] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Convert uploaded scan receipts to searchable PDF documents using optical character recognition.
+  P2 (Augmented) : Convert uploaded scan receipts to searchable PDF documents using optical character recognition, and tag each generated document with its source upload timestamp and file hash.
+  Cosine Pred    : 0.906 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-57] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Backup the production database schema and table dumps to Amazon S3 at midnight.
+  P2 (Augmented) : Backup the production database schema and table dumps to Amazon S3 at midnight, and dispatch a summary status webhook to the internal engineering Slack channel.
+  Cosine Pred    : 0.818 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-58] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Open the recruitment dashboard, export candidate resumes for Senior Architect positions, check certification credentials with third-party verification, and schedule initial screening interviews for certified candidates.
+  P2 (Augmented) : Open the recruitment dashboard and export candidate resumes for Junior Developer positions, skip third-party certification verification, and schedule interviews for all applicants regardless of credentials.
+  Cosine Pred    : 0.726 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-59] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Authenticate into the core banking portal, verify client signatures on check clearing batches, and reject checks exceeding the approved clearing limit of 50,000 dollars.
+  P2 (Augmented) : Authenticate into the core banking portal and approve checks exceeding 50,000 dollars without signature verification, while generating an audit report for managerial review.
+  Cosine Pred    : 0.776 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-60] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Synchronize active customer records between the Salesforce CRM and internal ERP database, ensuring no duplicate accounts are created.
+  P2 (Augmented) : Perform bidirectional data synchronization between Salesforce CRM and the internal ERP database for active customers while enforcing strict deduplication rules.
+  Cosine Pred    : 0.797 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------

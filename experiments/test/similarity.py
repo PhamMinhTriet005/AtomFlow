@@ -245,7 +245,7 @@ def cosine_similarity_output():
             "similarity": similarity
         })
 
-    # Sort theo similarity giảm dần
+    # Sort in descending order of similarity
     cosine_similarity_table.sort(
         key=lambda item: item["similarity"],
         reverse=True

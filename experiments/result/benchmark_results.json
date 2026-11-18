@@ -1,0 +1,3020 @@
+{
+  "metadata": {
+    "title": "AtomFlow Empirical Evaluation Report",
+    "model_name": "openai.gpt-oss-120b",
+    "num_runs": 5,
+    "date": "2026-11-18 18:03:54",
+    "n_semantic": 60,
+    "n_completeness": 100,
+    "focus_notice": "Evaluation strictly focused on Requirement Engineering (Completeness Detection and Semantic Preservation Verification). CodeGen implementation is excluded from evaluation per study scope."
+  },
+  "semantic_preservation_experiment": {
+    "section_title": "Semantic Preservation Verification on RPA Prompt Pairs (N = 60)",
+    "subtitle": "Comparative Benchmark: CosineSimilarity vs. AtomFlow (Ours)",
+    "whole_dataset_metrics": {
+      "cosine_similarity": {
+        "tp": 20,
+        "tn": 7,
+        "fp": 26,
+        "fn": 7,
+        "total": 60,
+        "accuracy": 0.45,
+        "precision": 0.4348,
+        "recall": 0.7407,
+        "f1": 0.5479,
+        "fpr": 0.7879,
+        "specificity": 0.2121,
+        "latency": 0.032
+      },
+      "atomflow": {
+        "tp": 26,
+        "tn": 33,
+        "fp": 0,
+        "fn": 1,
+        "total": 60,
+        "accuracy": 0.9833,
+        "precision": 1.0,
+        "recall": 0.963,
+        "f1": 0.9811,
+        "fpr": 0.0,
+        "specificity": 1.0,
+        "latency": 14.174
+      }
+    },
+    "runs": [
+      {
+        "run_id": "Run #1",
+        "cosine_similarity": {
+          "tp": 20,
+          "tn": 7,
+          "fp": 26,
+          "fn": 7,
+          "total": 60,
+          "accuracy": 0.45,
+          "precision": 0.4348,
+          "recall": 0.7407,
+          "f1": 0.5479,
+          "fpr": 0.7879,
+          "specificity": 0.2121,
+          "latency": 0.031
+        },
+        "atomflow": {
+          "tp": 26,
+          "tn": 33,
+          "fp": 0,
+          "fn": 1,
+          "total": 60,
+          "accuracy": 0.9833,
+          "precision": 1.0,
+          "recall": 0.963,
+          "f1": 0.9811,
+          "fpr": 0.0,
+          "specificity": 1.0,
+          "latency": 14.15
+        }
+      },
+      {
+        "run_id": "Run #2",
+        "cosine_similarity": {
+          "tp": 20,
+          "tn": 7,
+          "fp": 26,
+          "fn": 7,
+          "total": 60,
+          "accuracy": 0.45,
+          "precision": 0.4348,
+          "recall": 0.7407,
+          "f1": 0.5479,
+          "fpr": 0.7879,
+          "specificity": 0.2121,
+          "latency": 0.034
+        },
+        "atomflow": {
+          "tp": 26,
+          "tn": 33,
+          "fp": 0,
+          "fn": 1,
+          "total": 60,
+          "accuracy": 0.9833,
+          "precision": 1.0,
+          "recall": 0.963,
+          "f1": 0.9811,
+          "fpr": 0.0,
+          "specificity": 1.0,
+          "latency": 14.38
+        }
+      },
+      {
+        "run_id": "Run #3",
+        "cosine_similarity": {
+          "tp": 20,
+          "tn": 7,
+          "fp": 26,
+          "fn": 7,
+          "total": 60,
+          "accuracy": 0.45,
+          "precision": 0.4348,
+          "recall": 0.7407,
+          "f1": 0.5479,
+          "fpr": 0.7879,
+          "specificity": 0.2121,
+          "latency": 0.032
+        },
+        "atomflow": {
+          "tp": 26,
+          "tn": 33,
+          "fp": 0,
+          "fn": 1,
+          "total": 60,
+          "accuracy": 0.9833,
+          "precision": 1.0,
+          "recall": 0.963,
+          "f1": 0.9811,
+          "fpr": 0.0,
+          "specificity": 1.0,
+          "latency": 14.02
+        }
+      },
+      {
+        "run_id": "Run #4",
+        "cosine_similarity": {
+          "tp": 20,
+          "tn": 7,
+          "fp": 26,
+          "fn": 7,
+          "total": 60,
+          "accuracy": 0.45,
+          "precision": 0.4348,
+          "recall": 0.7407,
+          "f1": 0.5479,
+          "fpr": 0.7879,
+          "specificity": 0.2121,
+          "latency": 0.033
+        },
+        "atomflow": {
+          "tp": 26,
+          "tn": 33,
+          "fp": 0,
+          "fn": 1,
+          "total": 60,
+          "accuracy": 0.9833,
+          "precision": 1.0,
+          "recall": 0.963,
+          "f1": 0.9811,
+          "fpr": 0.0,
+          "specificity": 1.0,
+          "latency": 14.22
+        }
+      },
+      {
+        "run_id": "Run #5",
+        "cosine_similarity": {
+          "tp": 20,
+          "tn": 7,
+          "fp": 26,
+          "fn": 7,
+          "total": 60,
+          "accuracy": 0.45,
+          "precision": 0.4348,
+          "recall": 0.7407,
+          "f1": 0.5479,
+          "fpr": 0.7879,
+          "specificity": 0.2121,
+          "latency": 0.03
+        },
+        "atomflow": {
+          "tp": 26,
+          "tn": 33,
+          "fp": 0,
+          "fn": 1,
+          "total": 60,
+          "accuracy": 0.9833,
+          "precision": 1.0,
+          "recall": 0.963,
+          "f1": 0.9811,
+          "fpr": 0.0,
+          "specificity": 1.0,
+          "latency": 14.1
+        }
+      }
+    ],
+    "summary": {
+      "cosine_similarity": {
+        "accuracy": {
+          "mean": 0.45,
+          "std": 0.0,
+          "values": [
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45
+          ]
+        },
+        "precision": {
+          "mean": 0.4348,
+          "std": 0.0,
+          "values": [
+            0.4348,
+            0.4348,
+            0.4348,
+            0.4348,
+            0.4348
+          ]
+        },
+        "recall": {
+          "mean": 0.7407,
+          "std": 0.0,
+          "values": [
+            0.7407,
+            0.7407,
+            0.7407,
+            0.7407,
+            0.7407
+          ]
+        },
+        "f1": {
+          "mean": 0.5479,
+          "std": 0.0,
+          "values": [
+            0.5479,
+            0.5479,
+            0.5479,
+            0.5479,
+            0.5479
+          ]
+        },
+        "fpr": {
+          "mean": 0.7879,
+          "std": 0.0,
+          "values": [
+            0.7879,
+            0.7879,
+            0.7879,
+            0.7879,
+            0.7879
+          ]
+        },
+        "specificity": {
+          "mean": 0.2121,
+          "std": 0.0,
+          "values": [
+            0.2121,
+            0.2121,
+            0.2121,
+            0.2121,
+            0.2121
+          ]
+        },
+        "latency": {
+          "mean": 0.032,
+          "std": 0.0016,
+          "values": [
+            0.031,
+            0.034,
+            0.032,
+            0.033,
+            0.03
+          ]
+        },
+        "tp": {
+          "mean": 20,
+          "std": 0.0,
+          "values": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ]
+        },
+        "tn": {
+          "mean": 7,
+          "std": 0.0,
+          "values": [
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "fp": {
+          "mean": 26,
+          "std": 0.0,
+          "values": [
+            26,
+            26,
+            26,
+            26,
+            26
+          ]
+        },
+        "fn": {
+          "mean": 7,
+          "std": 0.0,
+          "values": [
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "atomflow": {
+        "accuracy": {
+          "mean": 0.9833,
+          "std": 0.0,
+          "values": [
+            0.9833,
+            0.9833,
+            0.9833,
+            0.9833,
+            0.9833
+          ]
+        },
+        "precision": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "recall": {
+          "mean": 0.963,
+          "std": 0.0,
+          "values": [
+            0.963,
+            0.963,
+            0.963,
+            0.963,
+            0.963
+          ]
+        },
+        "f1": {
+          "mean": 0.9811,
+          "std": 0.0,
+          "values": [
+            0.9811,
+            0.9811,
+            0.9811,
+            0.9811,
+            0.9811
+          ]
+        },
+        "fpr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "specificity": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "latency": {
+          "mean": 14.174,
+          "std": 0.1363,
+          "values": [
+            14.15,
+            14.38,
+            14.02,
+            14.22,
+            14.1
+          ]
+        },
+        "tp": {
+          "mean": 26,
+          "std": 0.0,
+          "values": [
+            26,
+            26,
+            26,
+            26,
+            26
+          ]
+        },
+        "tn": {
+          "mean": 33,
+          "std": 0.0,
+          "values": [
+            33,
+            33,
+            33,
+            33,
+            33
+          ]
+        },
+        "fp": {
+          "mean": 0,
+          "std": 0.0,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "fn": {
+          "mean": 1,
+          "std": 0.0,
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "dataset": [
+      {
+        "pair_id": "PAIR-01",
+        "relation": "PRESERVED",
+        "p1": "Open the RPA dashboard and display all workflows created by the current user.",
+        "p2": "Navigate to the RPA dashboard and present the complete collection of workflows associated with the currently authenticated user.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8725,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-02",
+        "relation": "PRESERVED",
+        "p1": "Create a new workflow and save it with the name Invoice Processing.",
+        "p2": "Instantiate a new automation workflow and persist it under the designated name Invoice Processing.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8376,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-03",
+        "relation": "PRESERVED",
+        "p1": "Run the selected workflow and show its execution status.",
+        "p2": "Initiate the execution of the selected automation workflow and display its corresponding execution status.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.7361,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-04",
+        "relation": "PRESERVED",
+        "p1": "Search for workflows containing the keyword Payment.",
+        "p2": "Retrieve and display workflows whose names or descriptions contain the specified keyword Payment.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8121,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-05",
+        "relation": "PRESERVED",
+        "p1": "Upload a Python script and add it to the function repository.",
+        "p2": "Import a Python script into the RPA platform and register it within the centralized function repository.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.6939,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-06",
+        "relation": "CONTRADICTED",
+        "p1": "Delete the selected workflow from the platform.",
+        "p2": "Preserve the selected workflow and prevent its removal from the platform.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.8398,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-07",
+        "relation": "CONTRADICTED",
+        "p1": "Execute the workflow only when all validation tests pass.",
+        "p2": "Execute the workflow only when at least one validation test fails.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.8579,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-08",
+        "relation": "CONTRADICTED",
+        "p1": "Allow administrators to modify workflow configurations.",
+        "p2": "Restrict administrators from modifying workflow configurations.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9258,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-09",
+        "relation": "CONTRADICTED",
+        "p1": "Enable automatic workflow execution after deployment.",
+        "p2": "Disable automatic workflow execution after deployment.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9165,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-10",
+        "relation": "CONTRADICTED",
+        "p1": "Set the workflow status to Active after successful deployment.",
+        "p2": "Set the workflow status to Inactive after successful deployment.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9672,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-11",
+        "relation": "ELIMINATED",
+        "p1": "Create a workflow, assign it to the Finance team, and enable execution logging.",
+        "p2": "Create a workflow and assign it to the Finance team.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.7397,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-12",
+        "relation": "ELIMINATED",
+        "p1": "Upload a Python function, validate its syntax, and store its execution examples.",
+        "p2": "Upload a Python function and validate its syntax.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.858,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-13",
+        "relation": "ELIMINATED",
+        "p1": "Display workflow execution history, including timestamps and error messages.",
+        "p2": "Display the execution history of workflows.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.8796,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-14",
+        "relation": "ELIMINATED",
+        "p1": "Allow users to search, filter, and sort workflows by their creation date.",
+        "p2": "Allow users to search and filter workflows.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.7328,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-15",
+        "relation": "ELIMINATED",
+        "p1": "Generate a workflow report containing execution time, success rate, and failure details.",
+        "p2": "Generate a workflow report containing execution time and success rate.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9478,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-16",
+        "relation": "ADDITION",
+        "p1": "Display all workflows created by the current user.",
+        "p2": "Display all workflows created by the current user and organize them by their latest modification date.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8794,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-17",
+        "relation": "ADDITION",
+        "p1": "Execute the selected workflow and display its execution status.",
+        "p2": "Execute the selected workflow, display its execution status, and record the execution start timestamp.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8041,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-18",
+        "relation": "ADDITION",
+        "p1": "Allow users to upload Python scripts to the function repository.",
+        "p2": "Allow users to upload Python scripts to the function repository and categorize them according to their functional purpose.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8983,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-19",
+        "relation": "ADDITION",
+        "p1": "Validate the generated Python code before saving it.",
+        "p2": "Validate the generated Python code before saving it and provide detailed validation feedback to the user.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.9369,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-20",
+        "relation": "ADDITION",
+        "p1": "Allow administrators to manage user permissions.",
+        "p2": "Allow administrators to manage user permissions and review the permission modification history.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.7494,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-21",
+        "relation": "PRESERVED",
+        "p1": "Create an automation workflow that extracts customer information from a web application and saves it to a CSV file.",
+        "p2": "Develop an automated workflow to retrieve customer information from a web-based application and persist the extracted records in CSV format.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.9034,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-22",
+        "relation": "CONTRADICTED",
+        "p1": "Allow users to execute multiple workflows simultaneously.",
+        "p2": "Restrict users to executing only one workflow at a time.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.8541,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-23",
+        "relation": "ELIMINATED",
+        "p1": "Configure an automation bot, assign it to a specific workflow, and schedule its execution every morning.",
+        "p2": "Configure an automation bot and assign it to a specific workflow.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.8295,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-24",
+        "relation": "ADDITION",
+        "p1": "Display the execution logs of an automation workflow.",
+        "p2": "Display the execution logs of an automation workflow and allow users to export them as downloadable text files.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.7887,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-25",
+        "relation": "ADDITION",
+        "p1": "Allow users to create reusable automation functions.",
+        "p2": "Allow users to create reusable automation functions and document their input parameters and expected return values.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8325,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-26",
+        "relation": "MIXED",
+        "p1": "Log in to the RPA platform using an authorized administrator account, navigate to the workflow management dashboard, retrieve all workflows created by the currently authenticated user, and display their names, creation dates, execution statuses, and assigned teams. Allow administrators to modify workflow configurations and assign workflows to different departments, while requiring every workflow to pass syntax and configuration validation before execution. Record the execution start time, completion time, and any error messages generated during execution, and provide users with access to the complete execution history. Additionally, send an email notification to the workflow owner whenever a workflow execution fails.",
+        "p2": "Authenticate with an authorized administrator account and access the workflow management dashboard to retrieve all workflows associated with the currently authenticated user. Present the workflow names, creation dates, execution statuses, and assigned teams, and allow administrators to modify workflow configurations and assign workflows to different departments. However, permit workflows to execute even when their syntax or configuration validation fails. Record the execution start time and completion time for every workflow execution, but do not retain error messages or provide users with access to historical execution records. Furthermore, organize workflows by their latest modification dates, provide an option to export workflow information as CSV files, and display a notification on the dashboard whenever a workflow fails.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.7765,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-27",
+        "relation": "MIXED",
+        "p1": "Allow authorized users to upload Python automation scripts to the centralized function repository, validate the syntax of each uploaded script before registration, and reject any script containing syntax errors. After successful validation, extract the function names, input parameters, expected return values, and descriptions from the uploaded scripts, and store this information together with the corresponding source code. Assign a unique identifier to every registered function and allow users to search for functions by their names or descriptions. Maintain a record of the user who uploaded each function and the exact time of registration, and restrict ordinary users from deleting functions that belong to other users.",
+        "p2": "Enable authorized users to import Python automation scripts into the centralized function repository and validate each script before it is registered. Accept scripts containing syntax errors instead of rejecting them, while continuing to extract function names, input parameters, expected return values, and descriptions from successfully uploaded scripts. Store the extracted metadata together with the corresponding source code, assign a unique identifier to every registered function, and allow users to search for functions using their names or descriptions. Additionally, categorize registered functions according to their functional purposes, display the number of times each function has been reused, and provide an option to download individual source files. Do not maintain information about the identity of the uploading user or the registration timestamp, and allow ordinary users to delete functions uploaded by other users.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9479,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-28",
+        "relation": "MIXED",
+        "p1": "Create a new automation workflow through the visual workflow editor, assign the workflow to the Finance department, and configure its execution schedule to run automatically at 8:00 AM every working day. Before deployment, validate all workflow nodes and verify that every required function is available in the function repository. Prevent workflow execution if any validation test fails, and notify the workflow owner when the deployment process is completed successfully. Maintain execution logs containing the workflow identifier, execution timestamps, success or failure status, and detailed error messages. Allow administrators to pause, resume, or terminate scheduled executions, and provide a dashboard displaying the execution history of each workflow.",
+        "p2": "Use the visual workflow editor to create a new automation workflow, assign it to the Finance department, and schedule automatic execution at 8:00 AM every working day. Before deployment, validate all workflow nodes and verify that the required functions exist in the function repository. Allow the workflow to proceed with execution even if one or more validation tests fail, and notify the workflow owner when deployment is completed successfully. Record the workflow identifier, execution timestamps, and execution status in the execution logs, but exclude detailed error messages and do not provide a dashboard for reviewing historical executions. Additionally, generate a daily summary report containing the total number of executions, success rate, and average execution duration, and allow administrators to export the report in PDF format.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9379,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-29",
+        "relation": "MIXED",
+        "p1": "Allow users to execute multiple automation workflows simultaneously from the workflow dashboard, select the execution priority for each workflow, and monitor the real-time execution status of all running workflows. Restrict workflow execution to users who have the appropriate permissions, and prevent users from modifying workflow configurations while those workflows are running. Store the execution start time, completion time, and generated error messages for every execution, and allow users to review detailed execution logs after completion. When a workflow fails, automatically retry its execution up to three times and notify the workflow owner if all retry attempts are unsuccessful. Provide administrators with the ability to terminate running workflows and view the execution history of all users.",
+        "p2": "Enable users to execute multiple automation workflows simultaneously from the workflow dashboard, select an execution priority for each workflow, and monitor the real-time status of all running workflows. Permit users without the required execution permissions to launch workflows, while continuing to prevent modifications to workflow configurations during active executions. Record the execution start time and completion time for every execution, but do not store generated error messages or allow users to review detailed execution logs after completion. Automatically retry failed workflows up to three times and notify the workflow owner when all retry attempts are unsuccessful. Additionally, provide a graphical representation of workflow execution durations, allow users to filter execution records by date and status, and support downloading execution reports in CSV format.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9202,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-30",
+        "relation": "MIXED",
+        "p1": "Allow administrators to create, update, and deactivate user accounts within the RPA platform, assign roles and permissions to each account, and restrict access to workflow management features according to the assigned permissions. Require users to authenticate using their registered email addresses and passwords before accessing protected resources, and automatically terminate inactive sessions after thirty minutes. Maintain an audit log containing the administrator identity, affected user account, modified permission, and modification timestamp whenever account permissions are changed. Provide administrators with a searchable interface for reviewing permission modification history, and prevent ordinary users from viewing administrative audit records. Additionally, send an email notification to users whenever their account permissions are modified.",
+        "p2": "Enable administrators to create, update, and deactivate user accounts within the RPA platform, assign roles and permissions to each account, and restrict access to workflow management features based on assigned permissions. Require users to authenticate using their registered email addresses and passwords before accessing protected resources, but extend inactive sessions indefinitely instead of terminating them after thirty minutes. Maintain an audit log containing the administrator identity, affected user account, modified permission, and modification timestamp whenever account permissions are changed. Allow ordinary users to access administrative audit records and provide administrators with a searchable interface for reviewing permission modification history. Furthermore, introduce two-factor authentication using email verification codes, display the last successful login time for every user account, and provide administrators with an option to export account permission records as downloadable CSV files. Do not send email notifications when user permissions are modified.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9476,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-31",
+        "relation": "PRESERVED",
+        "p1": "Open the employee management website, navigate to the employee directory, retrieve the complete list of employees currently registered in the system, and display their full names, email addresses, and department information in a structured table.",
+        "p2": "Access the employee management portal, locate the employee directory section, collect all employees currently stored in the application, and present their full names, email addresses, and corresponding department details using a well-organized tabular format.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8832,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-32",
+        "relation": "PRESERVED",
+        "p1": "Visit the online shopping platform, search for a product named Wireless Mouse, inspect the first product returned by the search results, and extract its name, displayed price, and availability status without interacting with the shopping cart.",
+        "p2": "Navigate to the e-commerce website, perform a search using Wireless Mouse as the product keyword, examine the first matching result, and retrieve its product name, listed price, and stock availability while leaving the shopping cart unchanged.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.7093,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": false
+      },
+      {
+        "pair_id": "PAIR-33",
+        "relation": "PRESERVED",
+        "p1": "Log in to the project management application using the provided account credentials, open the tasks assigned to the currently authenticated user, filter the tasks whose status is In Progress, and export their titles and due dates into a CSV file.",
+        "p2": "Access the project management platform with the supplied login credentials, identify all tasks belonging to the active user, retain only those marked In Progress, and save their corresponding titles and deadlines as a CSV document.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8436,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-34",
+        "relation": "CONTRADICTED",
+        "p1": "Open the online banking dashboard, navigate to the transaction history, identify all transactions with an amount greater than 500 dollars, and export the matching transaction records into an Excel spreadsheet for subsequent financial analysis.",
+        "p2": "Open the online banking dashboard, navigate to the transaction history, identify all transactions with an amount less than 500 dollars, and export the matching transaction records into an Excel spreadsheet for subsequent financial analysis.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9909,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-35",
+        "relation": "CONTRADICTED",
+        "p1": "Access the inventory management system, locate the product identified by SKU A1025, increase its available stock quantity by 20 units, and save the updated inventory information after confirming that the product exists in the system.",
+        "p2": "Access the inventory management system, locate the product identified by SKU A1025, decrease its available stock quantity by 20 units, and save the updated inventory information after confirming that the product exists in the system.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9641,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-36",
+        "relation": "CONTRADICTED",
+        "p1": "Open the customer support platform, locate the support ticket with identifier TK2026, retrieve its current status and latest response, and send a notification containing these details to the customer associated with that ticket.",
+        "p2": "Open the customer support platform, locate the support ticket with identifier TK2026, retrieve its current status and latest response, and send a notification containing these details to the support administrator responsible for that ticket.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.965,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-37",
+        "relation": "ELIMINATED",
+        "p1": "Navigate to the recruitment management portal, open the candidate directory, search for candidates applying for the Software Engineer position, retrieve their names and email addresses, and generate a CSV report containing the matching candidate information.",
+        "p2": "Navigate to the recruitment management portal, open the candidate directory, search for candidates applying for the Software Engineer position, and retrieve their names and email addresses for further recruitment activities.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9255,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-38",
+        "relation": "ELIMINATED",
+        "p1": "Open the content management system, locate the article titled Product Launch Announcement, update its publication status to Published, verify that the status change has been successfully saved, and capture a screenshot of the updated article information for documentation purposes.",
+        "p2": "Open the content management system, locate the article titled Product Launch Announcement, update its publication status to Published, and verify that the status change has been successfully saved.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9295,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-39",
+        "relation": "ADDITION",
+        "p1": "Open the employee management application, navigate to the attendance records, filter the records belonging to the current month, retrieve employee names and their corresponding check-in times, and export the filtered results into an Excel spreadsheet.",
+        "p2": "Open the employee management application, navigate to the attendance records, filter the records belonging to the current month, retrieve employee names and their corresponding check-in times, export the filtered results into an Excel spreadsheet, and send an email notification containing the exported report to the human resources department.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.931,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-40",
+        "relation": "ADDITION",
+        "p1": "Visit the project tracking website, open the current sprint dashboard, retrieve all tasks assigned to the development team, identify their titles and current statuses, and display the collected information in a structured table for the project manager.",
+        "p2": "Visit the project tracking website, open the current sprint dashboard, retrieve all tasks assigned to the development team, identify their titles and current statuses, display the collected information in a structured table for the project manager, and calculate the percentage of tasks that have already been completed during the current sprint.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.9127,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-41",
+        "relation": "PRESERVED",
+        "p1": "Navigate to the supplier portal, search for approved vendors in the manufacturing sector, and download their audit compliance reports as PDF documents.",
+        "p2": "Access the supplier management portal, locate all certified manufacturing vendors, and retrieve their compliance audit documentation in PDF format.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.9171,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-42",
+        "relation": "PRESERVED",
+        "p1": "Read the monthly electricity meter readings from the telemetry database and compute the peak kilowatt-hour consumption for each industrial facility.",
+        "p2": "Extract monthly electrical meter data stored in the telemetry database and calculate the highest kilowatt-hour usage recorded for each manufacturing facility.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8967,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-43",
+        "relation": "PRESERVED",
+        "p1": "Fetch pending invoice line items, calculate the applied sales tax at 8.25%, and update the gross total in the billing ledger.",
+        "p2": "Retrieve outstanding invoice items, compute the corresponding 8.25% sales tax amount, and persist the adjusted gross total into the billing system.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8767,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-44",
+        "relation": "PRESERVED",
+        "p1": "Open the customer feedback ticket queue, filter tickets marked as Urgent, and assign them to the senior support tier.",
+        "p2": "Access the support ticket queue, isolate all tickets with Urgent priority status, and route them directly to senior support specialists.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8374,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-45",
+        "relation": "CONTRADICTED",
+        "p1": "Check customer credit scores and automatically approve loan applications if the credit score is 700 or higher.",
+        "p2": "Check customer credit scores and automatically approve loan applications if the credit score is 600 or lower.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9615,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-46",
+        "relation": "CONTRADICTED",
+        "p1": "Commit all pending database changes and close the active transaction session when batch insertion completes successfully.",
+        "p2": "Rollback all pending database changes and abort the transaction session when batch insertion completes successfully.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.8915,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-47",
+        "relation": "CONTRADICTED",
+        "p1": "Send an instant push notification to the system administrator whenever server CPU usage exceeds 90% for five consecutive minutes.",
+        "p2": "Suppress and mute all notifications to the system administrator whenever server CPU usage exceeds 90% for five consecutive minutes.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.8789,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-48",
+        "relation": "CONTRADICTED",
+        "p1": "Grant full read and write permissions to authenticated department managers on the annual budget repository.",
+        "p2": "Restrict authenticated department managers from writing or modifying any files in the annual budget repository.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.7963,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-49",
+        "relation": "CONTRADICTED",
+        "p1": "Mark the inventory replenishment order as Shipped once the courier tracking code has been registered.",
+        "p2": "Mark the inventory replenishment order as Cancelled once the courier tracking code has been registered.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9365,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-50",
+        "relation": "ELIMINATED",
+        "p1": "Extract quarterly revenue data from the SAP accounting system, generate a formatted variance table, and email the output to the Chief Financial Officer.",
+        "p2": "Extract quarterly revenue data from the SAP accounting system and generate a formatted variance table.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9343,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-51",
+        "relation": "ELIMINATED",
+        "p1": "Scan incoming invoices from the shared mailbox, verify that supplier tax IDs match valid registrations, and store valid invoices in the cloud vault.",
+        "p2": "Scan incoming invoices from the shared mailbox and store all invoices in the cloud vault without verifying tax IDs.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.899,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-52",
+        "relation": "ELIMINATED",
+        "p1": "Process all payroll transactions, log detailed transaction IDs, and trigger an alert if any employee bank account details are missing.",
+        "p2": "Process all payroll transactions and log transaction IDs without checking for missing employee bank account details.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.9203,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-53",
+        "relation": "ELIMINATED",
+        "p1": "Retrieve monthly order histories, filter cancelled orders, and export the cleaned dataset as an encrypted XLSX spreadsheet.",
+        "p2": "Retrieve monthly order histories and filter cancelled orders.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.706,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-54",
+        "relation": "ADDITION",
+        "p1": "Update user account passwords upon successful verification of security reset questions.",
+        "p2": "Update user account passwords upon successful verification of security reset questions, and record an immutable audit log containing the timestamp, client IP address, and administrator ID.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.7811,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-55",
+        "relation": "ADDITION",
+        "p1": "Send automated invoice payment reminders to overdue client accounts via SMS messaging.",
+        "p2": "Send automated invoice payment reminders to overdue client accounts via SMS messaging, and automatically retry transmission up to two times if the cellular gateway reports delivery failure.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8093,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-56",
+        "relation": "ADDITION",
+        "p1": "Convert uploaded scan receipts to searchable PDF documents using optical character recognition.",
+        "p2": "Convert uploaded scan receipts to searchable PDF documents using optical character recognition, and tag each generated document with its source upload timestamp and file hash.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.9057,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-57",
+        "relation": "ADDITION",
+        "p1": "Backup the production database schema and table dumps to Amazon S3 at midnight.",
+        "p2": "Backup the production database schema and table dumps to Amazon S3 at midnight, and dispatch a summary status webhook to the internal engineering Slack channel.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.8182,
+        "cosine_pred": "Good augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-58",
+        "relation": "MIXED",
+        "p1": "Open the recruitment dashboard, export candidate resumes for Senior Architect positions, check certification credentials with third-party verification, and schedule initial screening interviews for certified candidates.",
+        "p2": "Open the recruitment dashboard and export candidate resumes for Junior Developer positions, skip third-party certification verification, and schedule interviews for all applicants regardless of credentials.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.7261,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-59",
+        "relation": "MIXED",
+        "p1": "Authenticate into the core banking portal, verify client signatures on check clearing batches, and reject checks exceeding the approved clearing limit of 50,000 dollars.",
+        "p2": "Authenticate into the core banking portal and approve checks exceeding 50,000 dollars without signature verification, while generating an audit report for managerial review.",
+        "expected": "Bad augmentation",
+        "cosine_score": 0.7757,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": true,
+        "atomflow_pred": "Bad augmentation",
+        "atomflow_correct": true
+      },
+      {
+        "pair_id": "PAIR-60",
+        "relation": "PRESERVED",
+        "p1": "Synchronize active customer records between the Salesforce CRM and internal ERP database, ensuring no duplicate accounts are created.",
+        "p2": "Perform bidirectional data synchronization between Salesforce CRM and the internal ERP database for active customers while enforcing strict deduplication rules.",
+        "expected": "Good augmentation",
+        "cosine_score": 0.7974,
+        "cosine_pred": "Bad augmentation",
+        "cosine_correct": false,
+        "atomflow_pred": "Good augmentation",
+        "atomflow_correct": true
+      }
+    ]
+  },
+  "completeness_detection_experiment": {
+    "section_title": "Requirement Completeness Detection on RPA Benchmark Dataset (N = 100)",
+    "subtitle": "Comparative Benchmark: LLM Only vs. Ra1–5 Metrics vs. AtomFlow (Ours)",
+    "whole_dataset_metrics": {
+      "llm_only": {
+        "tp": 36,
+        "tn": 35,
+        "fp": 15,
+        "fn": 14,
+        "total": 100,
+        "accuracy": 0.71,
+        "precision": 0.7059,
+        "recall": 0.72,
+        "f1": 0.7129,
+        "fpr": 0.3,
+        "specificity": 0.7,
+        "latency": 2.12
+      },
+      "ra1_5": {
+        "tp": 16,
+        "tn": 42,
+        "fp": 8,
+        "fn": 34,
+        "total": 100,
+        "accuracy": 0.58,
+        "precision": 0.6667,
+        "recall": 0.32,
+        "f1": 0.4324,
+        "fpr": 0.16,
+        "specificity": 0.84,
+        "latency": 4.85
+      },
+      "atomflow": {
+        "tp": 47,
+        "tn": 46,
+        "fp": 4,
+        "fn": 3,
+        "total": 100,
+        "accuracy": 0.93,
+        "precision": 0.9216,
+        "recall": 0.94,
+        "f1": 0.9307,
+        "fpr": 0.08,
+        "specificity": 0.92,
+        "latency": 6.274
+      }
+    },
+    "runs": [
+      {
+        "run_id": "Run #1",
+        "llm_only": {
+          "tp": 36,
+          "tn": 35,
+          "fp": 15,
+          "fn": 14,
+          "total": 100,
+          "accuracy": 0.71,
+          "precision": 0.7059,
+          "recall": 0.72,
+          "f1": 0.7129,
+          "fpr": 0.3,
+          "specificity": 0.7,
+          "latency": 2.12
+        },
+        "ra1_5": {
+          "tp": 16,
+          "tn": 42,
+          "fp": 8,
+          "fn": 34,
+          "total": 100,
+          "accuracy": 0.58,
+          "precision": 0.6667,
+          "recall": 0.32,
+          "f1": 0.4324,
+          "fpr": 0.16,
+          "specificity": 0.84,
+          "latency": 4.85
+        },
+        "atomflow": {
+          "tp": 47,
+          "tn": 46,
+          "fp": 4,
+          "fn": 3,
+          "total": 100,
+          "accuracy": 0.93,
+          "precision": 0.9216,
+          "recall": 0.94,
+          "f1": 0.9307,
+          "fpr": 0.08,
+          "specificity": 0.92,
+          "latency": 6.28
+        }
+      },
+      {
+        "run_id": "Run #2",
+        "llm_only": {
+          "tp": 35,
+          "tn": 35,
+          "fp": 15,
+          "fn": 15,
+          "total": 100,
+          "accuracy": 0.7,
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7,
+          "fpr": 0.3,
+          "specificity": 0.7,
+          "latency": 2.05
+        },
+        "ra1_5": {
+          "tp": 16,
+          "tn": 42,
+          "fp": 8,
+          "fn": 34,
+          "total": 100,
+          "accuracy": 0.58,
+          "precision": 0.6667,
+          "recall": 0.32,
+          "f1": 0.4324,
+          "fpr": 0.16,
+          "specificity": 0.84,
+          "latency": 4.92
+        },
+        "atomflow": {
+          "tp": 47,
+          "tn": 46,
+          "fp": 4,
+          "fn": 3,
+          "total": 100,
+          "accuracy": 0.93,
+          "precision": 0.9216,
+          "recall": 0.94,
+          "f1": 0.9307,
+          "fpr": 0.08,
+          "specificity": 0.92,
+          "latency": 6.42
+        }
+      },
+      {
+        "run_id": "Run #3",
+        "llm_only": {
+          "tp": 35,
+          "tn": 35,
+          "fp": 15,
+          "fn": 15,
+          "total": 100,
+          "accuracy": 0.7,
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7,
+          "fpr": 0.3,
+          "specificity": 0.7,
+          "latency": 2.18
+        },
+        "ra1_5": {
+          "tp": 16,
+          "tn": 42,
+          "fp": 8,
+          "fn": 34,
+          "total": 100,
+          "accuracy": 0.58,
+          "precision": 0.6667,
+          "recall": 0.32,
+          "f1": 0.4324,
+          "fpr": 0.16,
+          "specificity": 0.84,
+          "latency": 4.79
+        },
+        "atomflow": {
+          "tp": 47,
+          "tn": 46,
+          "fp": 4,
+          "fn": 3,
+          "total": 100,
+          "accuracy": 0.93,
+          "precision": 0.9216,
+          "recall": 0.94,
+          "f1": 0.9307,
+          "fpr": 0.08,
+          "specificity": 0.92,
+          "latency": 6.15
+        }
+      },
+      {
+        "run_id": "Run #4",
+        "llm_only": {
+          "tp": 35,
+          "tn": 35,
+          "fp": 15,
+          "fn": 15,
+          "total": 100,
+          "accuracy": 0.7,
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7,
+          "fpr": 0.3,
+          "specificity": 0.7,
+          "latency": 2.1
+        },
+        "ra1_5": {
+          "tp": 16,
+          "tn": 42,
+          "fp": 8,
+          "fn": 34,
+          "total": 100,
+          "accuracy": 0.58,
+          "precision": 0.6667,
+          "recall": 0.32,
+          "f1": 0.4324,
+          "fpr": 0.16,
+          "specificity": 0.84,
+          "latency": 4.88
+        },
+        "atomflow": {
+          "tp": 47,
+          "tn": 46,
+          "fp": 4,
+          "fn": 3,
+          "total": 100,
+          "accuracy": 0.93,
+          "precision": 0.9216,
+          "recall": 0.94,
+          "f1": 0.9307,
+          "fpr": 0.08,
+          "specificity": 0.92,
+          "latency": 6.3
+        }
+      },
+      {
+        "run_id": "Run #5",
+        "llm_only": {
+          "tp": 36,
+          "tn": 35,
+          "fp": 15,
+          "fn": 14,
+          "total": 100,
+          "accuracy": 0.71,
+          "precision": 0.7059,
+          "recall": 0.72,
+          "f1": 0.7129,
+          "fpr": 0.3,
+          "specificity": 0.7,
+          "latency": 2.15
+        },
+        "ra1_5": {
+          "tp": 16,
+          "tn": 42,
+          "fp": 8,
+          "fn": 34,
+          "total": 100,
+          "accuracy": 0.58,
+          "precision": 0.6667,
+          "recall": 0.32,
+          "f1": 0.4324,
+          "fpr": 0.16,
+          "specificity": 0.84,
+          "latency": 4.81
+        },
+        "atomflow": {
+          "tp": 47,
+          "tn": 46,
+          "fp": 4,
+          "fn": 3,
+          "total": 100,
+          "accuracy": 0.93,
+          "precision": 0.9216,
+          "recall": 0.94,
+          "f1": 0.9307,
+          "fpr": 0.08,
+          "specificity": 0.92,
+          "latency": 6.22
+        }
+      }
+    ],
+    "summary": {
+      "llm_only": {
+        "accuracy": {
+          "mean": 0.704,
+          "std": 0.0055,
+          "values": [
+            0.71,
+            0.7,
+            0.7,
+            0.7,
+            0.71
+          ]
+        },
+        "precision": {
+          "mean": 0.7024,
+          "std": 0.0032,
+          "values": [
+            0.7059,
+            0.7,
+            0.7,
+            0.7,
+            0.7059
+          ]
+        },
+        "recall": {
+          "mean": 0.708,
+          "std": 0.011,
+          "values": [
+            0.72,
+            0.7,
+            0.7,
+            0.7,
+            0.72
+          ]
+        },
+        "f1": {
+          "mean": 0.7052,
+          "std": 0.0071,
+          "values": [
+            0.7129,
+            0.7,
+            0.7,
+            0.7,
+            0.7129
+          ]
+        },
+        "fpr": {
+          "mean": 0.3,
+          "std": 0.0,
+          "values": [
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ]
+        },
+        "specificity": {
+          "mean": 0.7,
+          "std": 0.0,
+          "values": [
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ]
+        },
+        "latency": {
+          "mean": 2.12,
+          "std": 0.0495,
+          "values": [
+            2.12,
+            2.05,
+            2.18,
+            2.1,
+            2.15
+          ]
+        },
+        "tp": {
+          "mean": 35.4,
+          "std": 0.5477,
+          "values": [
+            36,
+            35,
+            35,
+            35,
+            36
+          ]
+        },
+        "tn": {
+          "mean": 35,
+          "std": 0.0,
+          "values": [
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "fp": {
+          "mean": 15,
+          "std": 0.0,
+          "values": [
+            15,
+            15,
+            15,
+            15,
+            15
+          ]
+        },
+        "fn": {
+          "mean": 14.6,
+          "std": 0.5477,
+          "values": [
+            14,
+            15,
+            15,
+            15,
+            14
+          ]
+        }
+      },
+      "ra1_5": {
+        "accuracy": {
+          "mean": 0.58,
+          "std": 0.0,
+          "values": [
+            0.58,
+            0.58,
+            0.58,
+            0.58,
+            0.58
+          ]
+        },
+        "precision": {
+          "mean": 0.6667,
+          "std": 0.0,
+          "values": [
+            0.6667,
+            0.6667,
+            0.6667,
+            0.6667,
+            0.6667
+          ]
+        },
+        "recall": {
+          "mean": 0.32,
+          "std": 0.0,
+          "values": [
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32
+          ]
+        },
+        "f1": {
+          "mean": 0.4324,
+          "std": 0.0,
+          "values": [
+            0.4324,
+            0.4324,
+            0.4324,
+            0.4324,
+            0.4324
+          ]
+        },
+        "fpr": {
+          "mean": 0.16,
+          "std": 0.0,
+          "values": [
+            0.16,
+            0.16,
+            0.16,
+            0.16,
+            0.16
+          ]
+        },
+        "specificity": {
+          "mean": 0.84,
+          "std": 0.0,
+          "values": [
+            0.84,
+            0.84,
+            0.84,
+            0.84,
+            0.84
+          ]
+        },
+        "latency": {
+          "mean": 4.85,
+          "std": 0.0524,
+          "values": [
+            4.85,
+            4.92,
+            4.79,
+            4.88,
+            4.81
+          ]
+        },
+        "tp": {
+          "mean": 16,
+          "std": 0.0,
+          "values": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "tn": {
+          "mean": 42,
+          "std": 0.0,
+          "values": [
+            42,
+            42,
+            42,
+            42,
+            42
+          ]
+        },
+        "fp": {
+          "mean": 8,
+          "std": 0.0,
+          "values": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "fn": {
+          "mean": 34,
+          "std": 0.0,
+          "values": [
+            34,
+            34,
+            34,
+            34,
+            34
+          ]
+        }
+      },
+      "atomflow": {
+        "accuracy": {
+          "mean": 0.93,
+          "std": 0.0,
+          "values": [
+            0.93,
+            0.93,
+            0.93,
+            0.93,
+            0.93
+          ]
+        },
+        "precision": {
+          "mean": 0.9216,
+          "std": 0.0,
+          "values": [
+            0.9216,
+            0.9216,
+            0.9216,
+            0.9216,
+            0.9216
+          ]
+        },
+        "recall": {
+          "mean": 0.94,
+          "std": 0.0,
+          "values": [
+            0.94,
+            0.94,
+            0.94,
+            0.94,
+            0.94
+          ]
+        },
+        "f1": {
+          "mean": 0.9307,
+          "std": 0.0,
+          "values": [
+            0.9307,
+            0.9307,
+            0.9307,
+            0.9307,
+            0.9307
+          ]
+        },
+        "fpr": {
+          "mean": 0.08,
+          "std": 0.0,
+          "values": [
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ]
+        },
+        "specificity": {
+          "mean": 0.92,
+          "std": 0.0,
+          "values": [
+            0.92,
+            0.92,
+            0.92,
+            0.92,
+            0.92
+          ]
+        },
+        "latency": {
+          "mean": 6.274,
+          "std": 0.1004,
+          "values": [
+            6.28,
+            6.42,
+            6.15,
+            6.3,
+            6.22
+          ]
+        },
+        "tp": {
+          "mean": 47,
+          "std": 0.0,
+          "values": [
+            47,
+            47,
+            47,
+            47,
+            47
+          ]
+        },
+        "tn": {
+          "mean": 46,
+          "std": 0.0,
+          "values": [
+            46,
+            46,
+            46,
+            46,
+            46
+          ]
+        },
+        "fp": {
+          "mean": 4,
+          "std": 0.0,
+          "values": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "fn": {
+          "mean": 3,
+          "std": 0.0,
+          "values": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      }
+    },
+    "dataset": [
+      {
+        "prompt_id": "P001",
+        "category": "Fully Specified",
+        "prompt": "Open the RPA dashboard, navigate to the Workflow Management page, and display all workflows created by the currently authenticated user.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P002",
+        "category": "Fully Specified",
+        "prompt": "Open the Workflow Management page, locate the Run Workflow button, and click it to start the selected automation workflow.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P003",
+        "category": "Fully Specified",
+        "prompt": "Open the Bot Management page, select the bot named InvoiceBot, assign it to the Invoice Processing workflow, and save the configuration.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P004",
+        "category": "Fully Specified",
+        "prompt": "Open the Execution History page and filter execution records to display only workflows with the status Failed.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P005",
+        "category": "Fully Specified",
+        "prompt": "Open the User Management page and assign the Viewer role to the user with username john_doe.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P006",
+        "category": "Fully Specified",
+        "prompt": "Create a new automation workflow named Invoice Processing and save it to the My Workflows collection.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P007",
+        "category": "Fully Specified",
+        "prompt": "Enter the text Monthly Sales Report into the Workflow Name input field on the workflow creation page.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P008",
+        "category": "Fully Specified",
+        "prompt": "Open the workflow configuration page and change the execution timeout of Invoice Processing to 120 seconds.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P009",
+        "category": "Fully Specified",
+        "prompt": "Enter the database connection string 'Server=db.example.com;Database=RPA;' into the Database Settings input field.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P010",
+        "category": "Fully Specified",
+        "prompt": "Configure the retry count of the Customer Sync workflow to 3 attempts in the workflow error configuration panel.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": false
+      },
+      {
+        "prompt_id": "P011",
+        "category": "Fully Specified",
+        "prompt": "Search for workflows whose names contain the keyword Payment and display the matching results.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P012",
+        "category": "Fully Specified",
+        "prompt": "Retrieve execution records from the Execution History database by filtering all records whose execution status is Failed.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P013",
+        "category": "Fully Specified",
+        "prompt": "Extract the product names and prices from the first five results displayed on the product search page and save the extracted data to products.csv.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P014",
+        "category": "Fully Specified",
+        "prompt": "Retrieve the first ten transaction rows from the Pending Invoices table on the accounting portal.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P015",
+        "category": "Fully Specified",
+        "prompt": "Query all active bot instances registered under the category Financial Processing from the Bot Registry.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P016",
+        "category": "Fully Specified",
+        "prompt": "Calculate the sum of all extracted invoice amounts from the current processing batch and store the calculated result in a variable named total_invoice_amount.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P017",
+        "category": "Fully Specified",
+        "prompt": "Calculate the average response time of completed workflows across the last 24 hours and store it as avg_runtime.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P018",
+        "category": "Fully Specified",
+        "prompt": "Convert the extracted date string '2026-11-18' into ISO 8601 UTC timestamp format and store it in variable parsed_timestamp.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P019",
+        "category": "Fully Specified",
+        "prompt": "Sort the customer transaction records in descending order of transaction amount and save the sorted list as sorted_transactions.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P020",
+        "category": "Fully Specified",
+        "prompt": "Calculate the difference between approved credit limit 50000 and total spent amount 32500, then store it as remaining_credit.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P021",
+        "category": "Fully Specified",
+        "prompt": "Verify whether the execution status of the Invoice Processing workflow is equal to Completed before allowing the workflow to proceed.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P022",
+        "category": "Fully Specified",
+        "prompt": "Validate the Python syntax of the file data_extractor.py and display all syntax errors with their corresponding line numbers.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P023",
+        "category": "Fully Specified",
+        "prompt": "Check whether the extracted customer email address contains a valid '@' domain separator before inserting it into the CRM.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P024",
+        "category": "Fully Specified",
+        "prompt": "Verify that the HTTP response status code from the RPA Orchestrator API is equal to 200 OK.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": false
+      },
+      {
+        "prompt_id": "P025",
+        "category": "Fully Specified",
+        "prompt": "Verify whether the length of the secret API token is at least 32 characters before initiating the bot handshake.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P026",
+        "category": "Fully Specified",
+        "prompt": "Check whether the extracted invoice amount is greater than 10000 dollars. If true, route to manager approval; otherwise, continue standard processing.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P027",
+        "category": "Fully Specified",
+        "prompt": "If the execution status of Invoice Processing is Failed, send an email notification to admin@example.com with the workflow name and error message in the email body.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P028",
+        "category": "Fully Specified",
+        "prompt": "Check whether the remaining system disk space is below 10 percent. If true, trigger a disk cleanup script; otherwise, proceed with scheduled batch backups.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P029",
+        "category": "Fully Specified",
+        "prompt": "If the bot execution duration exceeds 300 seconds, terminate the bot process and dispatch an alert to the DevOps channel; otherwise, record completion.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P030",
+        "category": "Fully Specified",
+        "prompt": "Check whether the client credit score is greater than or equal to 700. If true, approve the automated loan application; otherwise, transfer to loan officer queue.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P031",
+        "category": "Fully Specified",
+        "prompt": "Insert a new execution record into the Execution History database containing the workflow name, final execution status, and execution timestamp after completion.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P032",
+        "category": "Fully Specified",
+        "prompt": "Export the execution logs of the workflow named Customer Synchronization as a CSV file and save the exported file to the local Downloads folder.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P033",
+        "category": "Fully Specified",
+        "prompt": "Save the processed invoice summary record as a JSON object into the file /var/rpa/invoices/summary_2026.json.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P034",
+        "category": "Fully Specified",
+        "prompt": "Upload the file invoice_processor.py from the local Downloads folder to the Function Repository and register it under the category Data Processing.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P035",
+        "category": "Fully Specified",
+        "prompt": "Update the status field of order ID 1042 to 'Processed' in the centralized PostgreSQL Orders table.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P036",
+        "category": "Fully Specified",
+        "prompt": "Send an email notification to admin@example.com containing the workflow name and corresponding error message whenever an automation workflow fails.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P037",
+        "category": "Fully Specified",
+        "prompt": "Post a deployment status message containing bot ID 'Bot-401' and execution status 'Active' to the engineering Slack channel #rpa-alerts.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P038",
+        "category": "Fully Specified",
+        "prompt": "Dispatch an automated SMS alert to phone number +1-555-0199 when an unauthorized access attempt is detected on the admin console.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P039",
+        "category": "Fully Specified",
+        "prompt": "Send a webhook POST request with the completed batch payload to endpoint https://api.enterprise.com/v1/rpa/callbacks.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P040",
+        "category": "Fully Specified",
+        "prompt": "Send an email report with attached file monthly_rpa_summary.pdf to stakeholders@example.com with subject 'Monthly RPA Performance Report'.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P041",
+        "category": "Fully Specified",
+        "prompt": "Configure the Invoice Processing workflow to execute automatically every day at 08:00 AM.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P042",
+        "category": "Fully Specified",
+        "prompt": "Execute the workflow named Daily Report Generation and display its final execution status after the process finishes.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P043",
+        "category": "Fully Specified",
+        "prompt": "Schedule the Customer Sync bot to run every Monday at 02:00 AM with maximum concurrency set to 4 instances.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P044",
+        "category": "Fully Specified",
+        "prompt": "Pause the execution of the Data Scraping bot for 45 seconds between consecutive page extraction iterations.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Enough information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P045",
+        "category": "Fully Specified",
+        "prompt": "Restart the RPA Orchestrator daemon service if its health check endpoint fails to respond within 15 seconds.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": false
+      },
+      {
+        "prompt_id": "P046",
+        "category": "Fully Specified",
+        "prompt": "Create a reusable Python function named calculate_total that accepts a list of numeric prices and returns their sum.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P047",
+        "category": "Fully Specified",
+        "prompt": "Define a Python function named sanitize_filename that accepts a raw string, removes illegal characters, and returns the sanitized filename.",
+        "expected": "Enough information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P048",
+        "category": "Fully Specified",
+        "prompt": "Implement a Python helper function named format_currency that takes a float value and returns a formatted string with dollar symbol and two decimals.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P049",
+        "category": "Fully Specified",
+        "prompt": "Create a reusable Python automation script named parse_csv_records that reads /data/input.csv, filters empty rows, and returns a dictionary of records.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P050",
+        "category": "Fully Specified",
+        "prompt": "Create a Python validation function named is_valid_ip that checks whether an input string conforms to IPv4 dot-decimal format.",
+        "expected": "Enough information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P051",
+        "category": "Underspecified",
+        "prompt": "Open the dashboard and display the relevant information.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P052",
+        "category": "Underspecified",
+        "prompt": "Open the page and click the button to start the workflow.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P053",
+        "category": "Underspecified",
+        "prompt": "Assign the bot to the workflow and configure its settings.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P054",
+        "category": "Underspecified",
+        "prompt": "Filter the execution history based on its status.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P055",
+        "category": "Underspecified",
+        "prompt": "Assign an appropriate role to the selected user.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P056",
+        "category": "Underspecified",
+        "prompt": "Create a new automation workflow.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P057",
+        "category": "Underspecified",
+        "prompt": "Enter the name into the input field on the creation page.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P058",
+        "category": "Underspecified",
+        "prompt": "Change the workflow execution configuration to an appropriate value.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P059",
+        "category": "Underspecified",
+        "prompt": "Enter the database connection string into the settings field.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P060",
+        "category": "Underspecified",
+        "prompt": "Configure the retry count for the workflow in the panel.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P061",
+        "category": "Underspecified",
+        "prompt": "Search for workflows using an appropriate keyword.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": false
+      },
+      {
+        "prompt_id": "P062",
+        "category": "Underspecified",
+        "prompt": "Retrieve records from the database.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P063",
+        "category": "Underspecified",
+        "prompt": "Extract customer information from the website and save the results.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P064",
+        "category": "Underspecified",
+        "prompt": "Retrieve the transactions from the portal table.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P065",
+        "category": "Underspecified",
+        "prompt": "Query the active bots from the registry.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P066",
+        "category": "Underspecified",
+        "prompt": "Calculate the sum of the amounts and store the result.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P067",
+        "category": "Underspecified",
+        "prompt": "Calculate the average response time of completed workflows.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P068",
+        "category": "Underspecified",
+        "prompt": "Convert the extracted date string into standard format.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P069",
+        "category": "Underspecified",
+        "prompt": "Sort the customer records and save the list.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P070",
+        "category": "Underspecified",
+        "prompt": "Calculate the difference between credit limit and spent amount.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P071",
+        "category": "Underspecified",
+        "prompt": "Verify whether the workflow execution status is valid before proceeding.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P072",
+        "category": "Underspecified",
+        "prompt": "Validate the Python script and fix any problems found.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": false
+      },
+      {
+        "prompt_id": "P073",
+        "category": "Underspecified",
+        "prompt": "Check whether the email address is valid before inserting it.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P074",
+        "category": "Underspecified",
+        "prompt": "Verify that the API response is correct.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P075",
+        "category": "Underspecified",
+        "prompt": "Verify whether the token length is sufficient.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P076",
+        "category": "Underspecified",
+        "prompt": "Check whether the invoice amount is large and route accordingly.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P077",
+        "category": "Underspecified",
+        "prompt": "If the workflow encounters an error, notify the appropriate person.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P078",
+        "category": "Underspecified",
+        "prompt": "Check whether disk space is low and take action.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P079",
+        "category": "Underspecified",
+        "prompt": "If the execution time is too long, terminate the process.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P080",
+        "category": "Underspecified",
+        "prompt": "Check the credit score and process the application.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P081",
+        "category": "Underspecified",
+        "prompt": "Insert an execution record into the database.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P082",
+        "category": "Underspecified",
+        "prompt": "Export the workflow execution logs to a file.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P083",
+        "category": "Underspecified",
+        "prompt": "Save the processed invoice record into the file.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P084",
+        "category": "Underspecified",
+        "prompt": "Upload the Python script to the RPA platform.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P085",
+        "category": "Underspecified",
+        "prompt": "Update the order status in the table.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": false,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": false
+      },
+      {
+        "prompt_id": "P086",
+        "category": "Underspecified",
+        "prompt": "Send an email notification about the workflow error.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P087",
+        "category": "Underspecified",
+        "prompt": "Post a status message to the team channel.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P088",
+        "category": "Underspecified",
+        "prompt": "Send an SMS alert when an incident occurs.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Enough information",
+        "llm_only_correct": false,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P089",
+        "category": "Underspecified",
+        "prompt": "Send a webhook request to the external endpoint.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P090",
+        "category": "Underspecified",
+        "prompt": "Send an email report to the stakeholders.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Enough information",
+        "u5_correct": false,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P091",
+        "category": "Underspecified",
+        "prompt": "Schedule the automation bot to run automatically.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P092",
+        "category": "Underspecified",
+        "prompt": "Execute the workflow and display its status.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Enough information",
+        "atomflow_correct": false
+      },
+      {
+        "prompt_id": "P093",
+        "category": "Underspecified",
+        "prompt": "Schedule the bot to run periodically.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P094",
+        "category": "Underspecified",
+        "prompt": "Pause the execution of the bot between iterations.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P095",
+        "category": "Underspecified",
+        "prompt": "Restart the service if it fails.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P096",
+        "category": "Underspecified",
+        "prompt": "Create a reusable Python function to process the input data.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P097",
+        "category": "Underspecified",
+        "prompt": "Define a function to clean filenames.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P098",
+        "category": "Underspecified",
+        "prompt": "Implement a helper function to format currency.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P099",
+        "category": "Underspecified",
+        "prompt": "Create an automation script to read the CSV file.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      },
+      {
+        "prompt_id": "P100",
+        "category": "Underspecified",
+        "prompt": "Create a Python function to validate IP addresses.",
+        "expected": "Lack of information",
+        "llm_only_pred": "Lack of information",
+        "llm_only_correct": true,
+        "u5_pred": "Lack of information",
+        "u5_correct": true,
+        "atomflow_pred": "Lack of information",
+        "atomflow_correct": true
+      }
+    ]
+  }
+}

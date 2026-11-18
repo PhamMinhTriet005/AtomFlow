@@ -1,106 +1,104 @@
-# RPA Prompt Completeness Dataset
+# RPA Prompt Completeness Dataset (Domain: RPA Workflow Management & Automation)
 # 100 prompts: 50 Fully Specified, 50 Insufficiently Specified
-# Format: one prompt per line, tab-separated ID and label and prompt
-# UTF-8 text file
-
+# Format: ID<TAB>LABEL<TAB>PROMPT
 ID	LABEL	PROMPT
-P001	FULLY_SPECIFIED	Click the Submit button on the registration page.
-P002	FULLY_SPECIFIED	Select "Vietnam" from the Country dropdown menu.
-P003	FULLY_SPECIFIED	Enter "John Smith" into the Full Name field.
-P004	FULLY_SPECIFIED	Press the Enter key after entering the search keyword "laptop".
-P005	FULLY_SPECIFIED	Retrieve the text content from the element with ID "order-status".
-P006	FULLY_SPECIFIED	Extract all email addresses from the Contacts page.
-P007	FULLY_SPECIFIED	Read the value of the "Total Price" field from the checkout page.
-P008	FULLY_SPECIFIED	Retrieve the first five rows from the Customers table.
-P009	FULLY_SPECIFIED	Enter "john@example.com" into the Email field.
-P010	FULLY_SPECIFIED	Upload the file "invoice.pdf" to the Documents section.
-P011	FULLY_SPECIFIED	Copy the value from the Username field into the Account Name field.
-P012	FULLY_SPECIFIED	Calculate the sum of 120, 250, and 300, then store the result as "total_amount".
-P013	FULLY_SPECIFIED	Convert the text "hello world" to uppercase and store it as "formatted_text".
-P014	FULLY_SPECIFIED	Calculate the average of 10, 20, and 30, then save it as "average_score".
-P015	FULLY_SPECIFIED	Remove all spaces from the string "Hello World" and store the result as "clean_text".
-P016	FULLY_SPECIFIED	Check whether the value of "age" is greater than or equal to 18.
-P017	FULLY_SPECIFIED	Verify that the email address "john@example.com" contains the domain "example.com".
-P018	FULLY_SPECIFIED	Check whether the "Username" field is empty before submitting the form.
-P019	FULLY_SPECIFIED	Validate that the order total is greater than 0.
-P020	FULLY_SPECIFIED	Compare the values of "actual_price" and "expected_price" for equality.
-P021	FULLY_SPECIFIED	If the order total is greater than 100, apply the "Premium" discount category; otherwise, apply the "Standard" category.
-P022	FULLY_SPECIFIED	If the account status is "Active", click the Enable button; otherwise, click the Disable button.
-P023	FULLY_SPECIFIED	If the file size exceeds 10 MB, reject the upload; otherwise, continue uploading.
-P024	FULLY_SPECIFIED	If the payment status is "Paid", update the order status to "Completed"; otherwise, keep it unchanged.
-P025	FULLY_SPECIFIED	If the stock quantity is 0, display "Out of stock"; otherwise, display "Available".
-P026	FULLY_SPECIFIED	Save the text "Order completed" into the file "status.txt".
-P027	FULLY_SPECIFIED	Insert the record {"name":"John","age":25} into the Customers table.
-P028	FULLY_SPECIFIED	Update the "status" column to "Approved" for the record with ID 1001 in the Orders table.
-P029	FULLY_SPECIFIED	Delete the record with ID 500 from the Employees table.
-P030	FULLY_SPECIFIED	Append the text "Task completed" to the file "log.txt".
-P031	FULLY_SPECIFIED	Send an email to "manager@example.com" with the subject "Daily Report" and the content "The report is ready.".
-P032	FULLY_SPECIFIED	Send the message "Your order has been shipped." to "+84901234567" through SMS.
-P033	FULLY_SPECIFIED	Post the content "The meeting starts at 9 AM." to the Slack channel "#announcements".
-P034	FULLY_SPECIFIED	Send a notification with the title "Payment Successful" and content "Your payment has been processed." to user ID "U102".
-P035	FULLY_SPECIFIED	Send an email to "support@example.com" with the subject "Technical Issue" and the content "I cannot access my account.".
-P036	FULLY_SPECIFIED	Wait for 5 seconds before continuing the workflow.
-P037	FULLY_SPECIFIED	Wait until the element with ID "loading-spinner" disappears.
-P038	FULLY_SPECIFIED	Wait until the URL changes to "https://example.com/dashboard".
-P039	FULLY_SPECIFIED	Wait until the text "Payment successful" appears on the page.
-P040	FULLY_SPECIFIED	Wait for the file "report.xlsx" to appear in the Downloads folder.
-P041	FULLY_SPECIFIED	If the login operation fails, retry it up to 3 times with a 2-second interval between attempts.
-P042	FULLY_SPECIFIED	If the file upload fails, display the error message "Upload failed" and stop the workflow.
-P043	FULLY_SPECIFIED	If the API returns HTTP status 500, retry the request 2 times.
-P044	FULLY_SPECIFIED	If the database connection fails, use the backup database connection.
-P045	FULLY_SPECIFIED	If the payment operation times out, cancel the transaction and log the error message.
-P046	FULLY_SPECIFIED	Click the Login button on the login page.
-P047	FULLY_SPECIFIED	Retrieve the value of the "Customer ID" column from the first row of the Customers table.
-P048	FULLY_SPECIFIED	Calculate the difference between 500 and 175, then store it as "remaining_balance".
-P049	FULLY_SPECIFIED	Check whether the password length is at least 8 characters.
-P050	FULLY_SPECIFIED	Save the JSON object {"order_id":1001,"status":"completed"} to "order.json".
-P051	INSUFFICIENTLY_SPECIFIED	Click the button.
-P052	INSUFFICIENTLY_SPECIFIED	Select an option from the dropdown menu.
-P053	INSUFFICIENTLY_SPECIFIED	Enter the username into the form.
-P054	INSUFFICIENTLY_SPECIFIED	Press the appropriate key to continue.
-P055	INSUFFICIENTLY_SPECIFIED	Retrieve the required information from the page.
-P056	INSUFFICIENTLY_SPECIFIED	Extract the data from the table.
-P057	INSUFFICIENTLY_SPECIFIED	Read the relevant field from the website.
-P058	INSUFFICIENTLY_SPECIFIED	Retrieve the latest records from the database.
-P059	INSUFFICIENTLY_SPECIFIED	Enter the required information into the input field.
-P060	INSUFFICIENTLY_SPECIFIED	Upload the document to the system.
-P061	INSUFFICIENTLY_SPECIFIED	Copy the value into the destination field.
-P062	INSUFFICIENTLY_SPECIFIED	Calculate the total amount.
-P063	INSUFFICIENTLY_SPECIFIED	Convert the text into the appropriate format.
-P064	INSUFFICIENTLY_SPECIFIED	Calculate the average score.
-P065	INSUFFICIENTLY_SPECIFIED	Clean the input string.
-P066	INSUFFICIENTLY_SPECIFIED	Check whether the value is valid.
-P067	INSUFFICIENTLY_SPECIFIED	Verify that the email address is correct.
-P068	INSUFFICIENTLY_SPECIFIED	Check whether the required field is empty.
-P069	INSUFFICIENTLY_SPECIFIED	Validate the order information.
-P070	INSUFFICIENTLY_SPECIFIED	Compare the two values.
-P071	INSUFFICIENTLY_SPECIFIED	If the order is eligible, apply the discount.
-P072	INSUFFICIENTLY_SPECIFIED	Check the account status and perform the appropriate action.
-P073	INSUFFICIENTLY_SPECIFIED	Reject files that are too large.
-P074	INSUFFICIENTLY_SPECIFIED	If the payment is successful, update the order.
-P075	INSUFFICIENTLY_SPECIFIED	Display the appropriate stock status.
-P076	INSUFFICIENTLY_SPECIFIED	Save the result to a file.
-P077	INSUFFICIENTLY_SPECIFIED	Insert the customer information into the database.
-P078	INSUFFICIENTLY_SPECIFIED	Update the order status.
-P079	INSUFFICIENTLY_SPECIFIED	Delete the unnecessary records.
-P080	INSUFFICIENTLY_SPECIFIED	Append the execution result to the log file.
-P081	INSUFFICIENTLY_SPECIFIED	Send an email to the manager.
-P082	INSUFFICIENTLY_SPECIFIED	Send the message to the customer.
-P083	INSUFFICIENTLY_SPECIFIED	Post an announcement to the team.
-P084	INSUFFICIENTLY_SPECIFIED	Notify the user about the transaction.
-P085	INSUFFICIENTLY_SPECIFIED	Send a notification to the support team.
-P086	INSUFFICIENTLY_SPECIFIED	Wait for a while before continuing.
-P087	INSUFFICIENTLY_SPECIFIED	Wait until the page is ready.
-P088	INSUFFICIENTLY_SPECIFIED	Wait until the operation is completed.
-P089	INSUFFICIENTLY_SPECIFIED	Wait for the expected result to appear.
-P090	INSUFFICIENTLY_SPECIFIED	Wait until the required file is available.
-P091	INSUFFICIENTLY_SPECIFIED	If the operation fails, try again.
-P092	INSUFFICIENTLY_SPECIFIED	Handle the error and continue the workflow.
-P093	INSUFFICIENTLY_SPECIFIED	Retry the request when necessary.
-P094	INSUFFICIENTLY_SPECIFIED	Use another connection if the current one fails.
-P095	INSUFFICIENTLY_SPECIFIED	Handle the timeout appropriately.
-P096	INSUFFICIENTLY_SPECIFIED	Click the confirmation button after completing the operation.
-P097	INSUFFICIENTLY_SPECIFIED	Retrieve the customer information from the system.
-P098	INSUFFICIENTLY_SPECIFIED	Calculate the final payment amount and save it.
-P099	INSUFFICIENTLY_SPECIFIED	Check the input data before processing it.
-P100	INSUFFICIENTLY_SPECIFIED	Store the processed information in the appropriate location.
+P001	FULLY_SPECIFIED	Open the RPA dashboard, navigate to the Workflow Management page, and display all workflows created by the currently authenticated user.
+P002	FULLY_SPECIFIED	Open the Workflow Management page, locate the Run Workflow button, and click it to start the selected automation workflow.
+P003	FULLY_SPECIFIED	Open the Bot Management page, select the bot named InvoiceBot, assign it to the Invoice Processing workflow, and save the configuration.
+P004	FULLY_SPECIFIED	Open the Execution History page and filter execution records to display only workflows with the status Failed.
+P005	FULLY_SPECIFIED	Open the User Management page and assign the Viewer role to the user with username john_doe.
+P006	FULLY_SPECIFIED	Create a new automation workflow named Invoice Processing and save it to the My Workflows collection.
+P007	FULLY_SPECIFIED	Enter the text Monthly Sales Report into the Workflow Name input field on the workflow creation page.
+P008	FULLY_SPECIFIED	Open the workflow configuration page and change the execution timeout of Invoice Processing to 120 seconds.
+P009	FULLY_SPECIFIED	Enter the database connection string 'Server=db.example.com;Database=RPA;' into the Database Settings input field.
+P010	FULLY_SPECIFIED	Configure the retry count of the Customer Sync workflow to 3 attempts in the workflow error configuration panel.
+P011	FULLY_SPECIFIED	Search for workflows whose names contain the keyword Payment and display the matching results.
+P012	FULLY_SPECIFIED	Retrieve execution records from the Execution History database by filtering all records whose execution status is Failed.
+P013	FULLY_SPECIFIED	Extract the product names and prices from the first five results displayed on the product search page and save the extracted data to products.csv.
+P014	FULLY_SPECIFIED	Retrieve the first ten transaction rows from the Pending Invoices table on the accounting portal.
+P015	FULLY_SPECIFIED	Query all active bot instances registered under the category Financial Processing from the Bot Registry.
+P016	FULLY_SPECIFIED	Calculate the sum of all extracted invoice amounts from the current processing batch and store the calculated result in a variable named total_invoice_amount.
+P017	FULLY_SPECIFIED	Calculate the average response time of completed workflows across the last 24 hours and store it as avg_runtime.
+P018	FULLY_SPECIFIED	Convert the extracted date string '2026-11-18' into ISO 8601 UTC timestamp format and store it in variable parsed_timestamp.
+P019	FULLY_SPECIFIED	Sort the customer transaction records in descending order of transaction amount and save the sorted list as sorted_transactions.
+P020	FULLY_SPECIFIED	Calculate the difference between approved credit limit 50000 and total spent amount 32500, then store it as remaining_credit.
+P021	FULLY_SPECIFIED	Verify whether the execution status of the Invoice Processing workflow is equal to Completed before allowing the workflow to proceed.
+P022	FULLY_SPECIFIED	Validate the Python syntax of the file data_extractor.py and display all syntax errors with their corresponding line numbers.
+P023	FULLY_SPECIFIED	Check whether the extracted customer email address contains a valid '@' domain separator before inserting it into the CRM.
+P024	FULLY_SPECIFIED	Verify that the HTTP response status code from the RPA Orchestrator API is equal to 200 OK.
+P025	FULLY_SPECIFIED	Verify whether the length of the secret API token is at least 32 characters before initiating the bot handshake.
+P026	FULLY_SPECIFIED	Check whether the extracted invoice amount is greater than 10000 dollars. If true, route to manager approval; otherwise, continue standard processing.
+P027	FULLY_SPECIFIED	If the execution status of Invoice Processing is Failed, send an email notification to admin@example.com with the workflow name and error message in the email body.
+P028	FULLY_SPECIFIED	Check whether the remaining system disk space is below 10 percent. If true, trigger a disk cleanup script; otherwise, proceed with scheduled batch backups.
+P029	FULLY_SPECIFIED	If the bot execution duration exceeds 300 seconds, terminate the bot process and dispatch an alert to the DevOps channel; otherwise, record completion.
+P030	FULLY_SPECIFIED	Check whether the client credit score is greater than or equal to 700. If true, approve the automated loan application; otherwise, transfer to loan officer queue.
+P031	FULLY_SPECIFIED	Insert a new execution record into the Execution History database containing the workflow name, final execution status, and execution timestamp after completion.
+P032	FULLY_SPECIFIED	Export the execution logs of the workflow named Customer Synchronization as a CSV file and save the exported file to the local Downloads folder.
+P033	FULLY_SPECIFIED	Save the processed invoice summary record as a JSON object into the file /var/rpa/invoices/summary_2026.json.
+P034	FULLY_SPECIFIED	Upload the file invoice_processor.py from the local Downloads folder to the Function Repository and register it under the category Data Processing.
+P035	FULLY_SPECIFIED	Update the status field of order ID 1042 to 'Processed' in the centralized PostgreSQL Orders table.
+P036	FULLY_SPECIFIED	Send an email notification to admin@example.com containing the workflow name and corresponding error message whenever an automation workflow fails.
+P037	FULLY_SPECIFIED	Post a deployment status message containing bot ID 'Bot-401' and execution status 'Active' to the engineering Slack channel #rpa-alerts.
+P038	FULLY_SPECIFIED	Dispatch an automated SMS alert to phone number +1-555-0199 when an unauthorized access attempt is detected on the admin console.
+P039	FULLY_SPECIFIED	Send a webhook POST request with the completed batch payload to endpoint https://api.enterprise.com/v1/rpa/callbacks.
+P040	FULLY_SPECIFIED	Send an email report with attached file monthly_rpa_summary.pdf to stakeholders@example.com with subject 'Monthly RPA Performance Report'.
+P041	FULLY_SPECIFIED	Configure the Invoice Processing workflow to execute automatically every day at 08:00 AM.
+P042	FULLY_SPECIFIED	Execute the workflow named Daily Report Generation and display its final execution status after the process finishes.
+P043	FULLY_SPECIFIED	Schedule the Customer Sync bot to run every Monday at 02:00 AM with maximum concurrency set to 4 instances.
+P044	FULLY_SPECIFIED	Pause the execution of the Data Scraping bot for 45 seconds between consecutive page extraction iterations.
+P045	FULLY_SPECIFIED	Restart the RPA Orchestrator daemon service if its health check endpoint fails to respond within 15 seconds.
+P046	FULLY_SPECIFIED	Create a reusable Python function named calculate_total that accepts a list of numeric prices and returns their sum.
+P047	FULLY_SPECIFIED	Define a Python function named sanitize_filename that accepts a raw string, removes illegal characters, and returns the sanitized filename.
+P048	FULLY_SPECIFIED	Implement a Python helper function named format_currency that takes a float value and returns a formatted string with dollar symbol and two decimals.
+P049	FULLY_SPECIFIED	Create a reusable Python automation script named parse_csv_records that reads /data/input.csv, filters empty rows, and returns a dictionary of records.
+P050	FULLY_SPECIFIED	Create a Python validation function named is_valid_ip that checks whether an input string conforms to IPv4 dot-decimal format.
+P051	INSUFFICIENTLY_SPECIFIED	Open the dashboard and display the relevant information.
+P052	INSUFFICIENTLY_SPECIFIED	Open the page and click the button to start the workflow.
+P053	INSUFFICIENTLY_SPECIFIED	Assign the bot to the workflow and configure its settings.
+P054	INSUFFICIENTLY_SPECIFIED	Filter the execution history based on its status.
+P055	INSUFFICIENTLY_SPECIFIED	Assign an appropriate role to the selected user.
+P056	INSUFFICIENTLY_SPECIFIED	Create a new automation workflow.
+P057	INSUFFICIENTLY_SPECIFIED	Enter the name into the input field on the creation page.
+P058	INSUFFICIENTLY_SPECIFIED	Change the workflow execution configuration to an appropriate value.
+P059	INSUFFICIENTLY_SPECIFIED	Enter the database connection string into the settings field.
+P060	INSUFFICIENTLY_SPECIFIED	Configure the retry count for the workflow in the panel.
+P061	INSUFFICIENTLY_SPECIFIED	Search for workflows using an appropriate keyword.
+P062	INSUFFICIENTLY_SPECIFIED	Retrieve records from the database.
+P063	INSUFFICIENTLY_SPECIFIED	Extract customer information from the website and save the results.
+P064	INSUFFICIENTLY_SPECIFIED	Retrieve the transactions from the portal table.
+P065	INSUFFICIENTLY_SPECIFIED	Query the active bots from the registry.
+P066	INSUFFICIENTLY_SPECIFIED	Calculate the sum of the amounts and store the result.
+P067	INSUFFICIENTLY_SPECIFIED	Calculate the average response time of completed workflows.
+P068	INSUFFICIENTLY_SPECIFIED	Convert the extracted date string into standard format.
+P069	INSUFFICIENTLY_SPECIFIED	Sort the customer records and save the list.
+P070	INSUFFICIENTLY_SPECIFIED	Calculate the difference between credit limit and spent amount.
+P071	INSUFFICIENTLY_SPECIFIED	Verify whether the workflow execution status is valid before proceeding.
+P072	INSUFFICIENTLY_SPECIFIED	Validate the Python script and fix any problems found.
+P073	INSUFFICIENTLY_SPECIFIED	Check whether the email address is valid before inserting it.
+P074	INSUFFICIENTLY_SPECIFIED	Verify that the API response is correct.
+P075	INSUFFICIENTLY_SPECIFIED	Verify whether the token length is sufficient.
+P076	INSUFFICIENTLY_SPECIFIED	Check whether the invoice amount is large and route accordingly.
+P077	INSUFFICIENTLY_SPECIFIED	If the workflow encounters an error, notify the appropriate person.
+P078	INSUFFICIENTLY_SPECIFIED	Check whether disk space is low and take action.
+P079	INSUFFICIENTLY_SPECIFIED	If the execution time is too long, terminate the process.
+P080	INSUFFICIENTLY_SPECIFIED	Check the credit score and process the application.
+P081	INSUFFICIENTLY_SPECIFIED	Insert an execution record into the database.
+P082	INSUFFICIENTLY_SPECIFIED	Export the workflow execution logs to a file.
+P083	INSUFFICIENTLY_SPECIFIED	Save the processed invoice record into the file.
+P084	INSUFFICIENTLY_SPECIFIED	Upload the Python script to the RPA platform.
+P085	INSUFFICIENTLY_SPECIFIED	Update the order status in the table.
+P086	INSUFFICIENTLY_SPECIFIED	Send an email notification about the workflow error.
+P087	INSUFFICIENTLY_SPECIFIED	Post a status message to the team channel.
+P088	INSUFFICIENTLY_SPECIFIED	Send an SMS alert when an incident occurs.
+P089	INSUFFICIENTLY_SPECIFIED	Send a webhook request to the external endpoint.
+P090	INSUFFICIENTLY_SPECIFIED	Send an email report to the stakeholders.
+P091	INSUFFICIENTLY_SPECIFIED	Schedule the automation bot to run automatically.
+P092	INSUFFICIENTLY_SPECIFIED	Execute the workflow and display its status.
+P093	INSUFFICIENTLY_SPECIFIED	Schedule the bot to run periodically.
+P094	INSUFFICIENTLY_SPECIFIED	Pause the execution of the bot between iterations.
+P095	INSUFFICIENTLY_SPECIFIED	Restart the service if it fails.
+P096	INSUFFICIENTLY_SPECIFIED	Create a reusable Python function to process the input data.
+P097	INSUFFICIENTLY_SPECIFIED	Define a function to clean filenames.
+P098	INSUFFICIENTLY_SPECIFIED	Implement a helper function to format currency.
+P099	INSUFFICIENTLY_SPECIFIED	Create an automation script to read the CSV file.
+P100	INSUFFICIENTLY_SPECIFIED	Create a Python function to validate IP addresses.

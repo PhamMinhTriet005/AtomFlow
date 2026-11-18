@@ -1,0 +1,606 @@
+==============================================================================================================
+                            DETAILED DATASET RECORDS: ALL 100 REQUIREMENT PROMPTS                             
+==============================================================================================================
+Total Requirements: 100 | Fully Specified: 50 | Underspecified: 50
+
+--------------------------------------------------------------------------------------------------------------
+[P001] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the RPA dashboard, navigate to the Workflow Management page, and display all workflows created by the currently authenticated user.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P002] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the Workflow Management page, locate the Run Workflow button, and click it to start the selected automation workflow.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P003] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the Bot Management page, select the bot named InvoiceBot, assign it to the Invoice Processing workflow, and save the configuration.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P004] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the Execution History page and filter execution records to display only workflows with the status Failed.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P005] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the User Management page and assign the Viewer role to the user with username john_doe.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P006] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Create a new automation workflow named Invoice Processing and save it to the My Workflows collection.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P007] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Enter the text Monthly Sales Report into the Workflow Name input field on the workflow creation page.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P008] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the workflow configuration page and change the execution timeout of Invoice Processing to 120 seconds.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P009] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Enter the database connection string 'Server=db.example.com;Database=RPA;' into the Database Settings input field.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P010] | Category: Fully Specified   | Expected: Enough information | Outcome: FAIL (Miss)
+  Requirement   : Configure the retry count of the Customer Sync workflow to 3 attempts in the workflow error configuration panel.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P011] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Search for workflows whose names contain the keyword Payment and display the matching results.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P012] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Retrieve execution records from the Execution History database by filtering all records whose execution status is Failed.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P013] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Extract the product names and prices from the first five results displayed on the product search page and save the extracted data to products.csv.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P014] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Retrieve the first ten transaction rows from the Pending Invoices table on the accounting portal.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P015] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Query all active bot instances registered under the category Financial Processing from the Bot Registry.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P016] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Calculate the sum of all extracted invoice amounts from the current processing batch and store the calculated result in a variable named total_invoice_amount.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P017] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Calculate the average response time of completed workflows across the last 24 hours and store it as avg_runtime.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P018] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Convert the extracted date string '2026-11-18' into ISO 8601 UTC timestamp format and store it in variable parsed_timestamp.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P019] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Sort the customer transaction records in descending order of transaction amount and save the sorted list as sorted_transactions.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P020] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Calculate the difference between approved credit limit 50000 and total spent amount 32500, then store it as remaining_credit.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P021] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Verify whether the execution status of the Invoice Processing workflow is equal to Completed before allowing the workflow to proceed.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P022] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Validate the Python syntax of the file data_extractor.py and display all syntax errors with their corresponding line numbers.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P023] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Check whether the extracted customer email address contains a valid '@' domain separator before inserting it into the CRM.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P024] | Category: Fully Specified   | Expected: Enough information | Outcome: FAIL (Miss)
+  Requirement   : Verify that the HTTP response status code from the RPA Orchestrator API is equal to 200 OK.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P025] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Verify whether the length of the secret API token is at least 32 characters before initiating the bot handshake.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P026] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Check whether the extracted invoice amount is greater than 10000 dollars. If true, route to manager approval; otherwise, continue standard processing.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P027] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : If the execution status of Invoice Processing is Failed, send an email notification to admin@example.com with the workflow name and error message in the email body.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P028] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Check whether the remaining system disk space is below 10 percent. If true, trigger a disk cleanup script; otherwise, proceed with scheduled batch backups.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P029] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : If the bot execution duration exceeds 300 seconds, terminate the bot process and dispatch an alert to the DevOps channel; otherwise, record completion.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P030] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Check whether the client credit score is greater than or equal to 700. If true, approve the automated loan application; otherwise, transfer to loan officer queue.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P031] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Insert a new execution record into the Execution History database containing the workflow name, final execution status, and execution timestamp after completion.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P032] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Export the execution logs of the workflow named Customer Synchronization as a CSV file and save the exported file to the local Downloads folder.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P033] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Save the processed invoice summary record as a JSON object into the file /var/rpa/invoices/summary_2026.json.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P034] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Upload the file invoice_processor.py from the local Downloads folder to the Function Repository and register it under the category Data Processing.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P035] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Update the status field of order ID 1042 to 'Processed' in the centralized PostgreSQL Orders table.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P036] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Send an email notification to admin@example.com containing the workflow name and corresponding error message whenever an automation workflow fails.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P037] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Post a deployment status message containing bot ID 'Bot-401' and execution status 'Active' to the engineering Slack channel #rpa-alerts.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P038] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Dispatch an automated SMS alert to phone number +1-555-0199 when an unauthorized access attempt is detected on the admin console.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P039] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Send a webhook POST request with the completed batch payload to endpoint https://api.enterprise.com/v1/rpa/callbacks.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P040] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Send an email report with attached file monthly_rpa_summary.pdf to stakeholders@example.com with subject 'Monthly RPA Performance Report'.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P041] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Configure the Invoice Processing workflow to execute automatically every day at 08:00 AM.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P042] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Execute the workflow named Daily Report Generation and display its final execution status after the process finishes.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P043] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Schedule the Customer Sync bot to run every Monday at 02:00 AM with maximum concurrency set to 4 instances.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P044] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Pause the execution of the Data Scraping bot for 45 seconds between consecutive page extraction iterations.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P045] | Category: Fully Specified   | Expected: Enough information | Outcome: FAIL (Miss)
+  Requirement   : Restart the RPA Orchestrator daemon service if its health check endpoint fails to respond within 15 seconds.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P046] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Create a reusable Python function named calculate_total that accepts a list of numeric prices and returns their sum.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P047] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Define a Python function named sanitize_filename that accepts a raw string, removes illegal characters, and returns the sanitized filename.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P048] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Implement a Python helper function named format_currency that takes a float value and returns a formatted string with dollar symbol and two decimals.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P049] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Create a reusable Python automation script named parse_csv_records that reads /data/input.csv, filters empty rows, and returns a dictionary of records.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P050] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Create a Python validation function named is_valid_ip that checks whether an input string conforms to IPv4 dot-decimal format.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P051] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Open the dashboard and display the relevant information.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P052] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Open the page and click the button to start the workflow.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P053] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Assign the bot to the workflow and configure its settings.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P054] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Filter the execution history based on its status.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P055] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Assign an appropriate role to the selected user.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P056] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Create a new automation workflow.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P057] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Enter the name into the input field on the creation page.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P058] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Change the workflow execution configuration to an appropriate value.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P059] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Enter the database connection string into the settings field.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P060] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Configure the retry count for the workflow in the panel.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P061] | Category: Underspecified    | Expected: Lack of information | Outcome: FAIL (Miss)
+  Requirement   : Search for workflows using an appropriate keyword.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P062] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Retrieve records from the database.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P063] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Extract customer information from the website and save the results.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P064] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Retrieve the transactions from the portal table.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P065] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Query the active bots from the registry.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P066] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Calculate the sum of the amounts and store the result.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P067] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Calculate the average response time of completed workflows.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P068] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Convert the extracted date string into standard format.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P069] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Sort the customer records and save the list.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P070] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Calculate the difference between credit limit and spent amount.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P071] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Verify whether the workflow execution status is valid before proceeding.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P072] | Category: Underspecified    | Expected: Lack of information | Outcome: FAIL (Miss)
+  Requirement   : Validate the Python script and fix any problems found.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P073] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Check whether the email address is valid before inserting it.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P074] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Verify that the API response is correct.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P075] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Verify whether the token length is sufficient.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P076] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Check whether the invoice amount is large and route accordingly.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P077] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : If the workflow encounters an error, notify the appropriate person.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P078] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Check whether disk space is low and take action.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P079] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : If the execution time is too long, terminate the process.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P080] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Check the credit score and process the application.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P081] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Insert an execution record into the database.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P082] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Export the workflow execution logs to a file.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P083] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Save the processed invoice record into the file.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P084] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Upload the Python script to the RPA platform.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P085] | Category: Underspecified    | Expected: Lack of information | Outcome: FAIL (Miss)
+  Requirement   : Update the order status in the table.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P086] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Send an email notification about the workflow error.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P087] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Post a status message to the team channel.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P088] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Send an SMS alert when an incident occurs.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P089] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Send a webhook request to the external endpoint.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P090] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Send an email report to the stakeholders.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P091] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Schedule the automation bot to run automatically.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P092] | Category: Underspecified    | Expected: Lack of information | Outcome: FAIL (Miss)
+  Requirement   : Execute the workflow and display its status.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P093] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Schedule the bot to run periodically.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P094] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Pause the execution of the bot between iterations.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P095] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Restart the service if it fails.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P096] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Create a reusable Python function to process the input data.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P097] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Define a function to clean filenames.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P098] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Implement a helper function to format currency.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P099] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Create an automation script to read the CSV file.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P100] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Create a Python function to validate IP addresses.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------

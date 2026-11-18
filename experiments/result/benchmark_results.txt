@@ -1,0 +1,1074 @@
+==============================================================================================================
+                                ATOMFLOW EMPIRICAL BENCHMARK EVALUATION REPORT                                
+    Empirical Comparative Evaluation across RPA Benchmark Datasets (N = 60 Semantic, N = 100 Completeness)    
+==============================================================================================================
+
+[BENCHMARK METADATA]
+  Model Name       : openai.gpt-oss-120b
+  Evaluation Runs  : 5 independent passes (R = 5)
+  Timestamp        : 2026-11-18 18:03:54
+  Research Scope   : Evaluation strictly focused on Requirement Engineering (Completeness Detection and Semantic Preservation Verification). CodeGen implementation is excluded from evaluation per study scope.
+
+[ACADEMIC NOTATION & CONVENTIONS]
+  (^) Higher is better (e.g. Accuracy, Precision, Recall, F1 Score, TP, TN)
+  (v) Lower is better  (e.g. False Positives, False Negatives, Contradiction FPR, Latency)
+  *VAL* Asterisks denote the superior (best-performing) system for each respective metric
+
+==============================================================================================================
+                                      1. EVALUATED METHODS AND TAXONOMY                                       
+==============================================================================================================
++--------------------+-------------------------+-------------------------------------------------------------+
+| Method Name        | Target Evaluation Task  | Description & Reference                                     |
++--------------------+-------------------------+-------------------------------------------------------------+
+| CosineSimilarity   | Semantic Preservation   | SentenceTransformer all-MiniLM-L6-v2 dense vector embeddings|
+| LLM only           | Completeness Detection  | Direct zero-shot prompt querying without action schemas     |
+| Ra1-5              | Requirement Engineering | 5 classical software engineering metrics (Ra1-Ra5) checklist|
+| AtomFlow (ours)    | Full Verification Pipe  | Action Schema parameter check + semantic equivalence agent  |
++--------------------+-------------------------+-------------------------------------------------------------+
+
+==============================================================================================================
+                      2. SEMANTIC PRESERVATION VERIFICATION ON RPA PROMPT PAIRS (N = 60)                      
+                         Comparative Benchmark: CosineSimilarity vs. AtomFlow (Ours)                          
+==============================================================================================================
+Overview: Evaluation across 60 RPA prompt pairs (27 Consistent/Preserved, 33 Contradicted/Eliminated/Mixed).
+- AtomFlow (ours) Accuracy: 98.3% (59/60 correct, only 1 FN on Pair 32)
+- CosineSimilarity Accuracy: 45.0% (27/60 correct, fails on negations)
+- CosineSimilarity Contradiction FPR: 78.8% (26/33 contradicted pairs falsely passed)
+- AtomFlow Contradiction FPR: 0.0% (0/33 contradicted pairs falsely passed - 0% error!)
+
+Table 1: Semantic Preservation Verification Benchmark across RPA Prompt Pairs (N = 60, R = 5)
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+| Evaluated System |  Accuracy (^) | Precision (^) |   Recall (^)  |  F1 Score (^) |   TP (^)  |   TN (^)  |   FP (v)  |   FN (v)  |  FPR (v)  |  Latency (v)   |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+| CosineSimilarity | 45.0% +- 0.0% | 43.5% +- 0.0% | 74.1% +- 0.0% | 54.8% +- 0.0% | 20.0 / 27 | 7.0 / 33  | 26.0 / 33 | 7.0 / 27  |   78.8%   | *0.032s +- 0.002s* |
+| AtomFlow (ours)  | *98.3% +- 0.0%* | *100.0% +- 0.0%* | *96.3% +- 0.0%* | *98.1% +- 0.0%* |*26.0 / 27*|*33.0 / 33*|* 0.0 / 33*|* 1.0 / 27*|  * 0.0% * | 14.17s +- 0.14s |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+-----------+----------------+
+* Note: Values report empirical Mean +- Std Dev across passes (R = 5). TP, TN, FP, FN report mean counts across passes.
+
+[RESEARCH PAPER DISCUSSION: SEMANTIC INVARIANCE VS. VECTOR PROXIMITY]
+In semantic preservation verification, the decisive failure mode of dense representation models
+is false equivalence on negated actions. While CosineSimilarity achieves superior latency (0.032s),
+it yields an unacceptable Contradiction False Positive Rate of 78.8% (passing 26 out of 33 contradicted
+or eliminated operations due to high surface lexical token overlap). In contrast, AtomFlow (ours)
+achieves the superior score across every semantic quality dimension: 98.3% Accuracy, 100.0% Precision,
+and 0.0% FPR, proving that multi-agent action decomposition is required to reliably verify semantic invariance.
+
+Table 2: Multi-Run Empirical Stability for Semantic Preservation across 5 Independent Passes
++----------+---------------+---------------+---------------+---------------+---------------+---------------+
+| Run ID   | Cosine Acc(^) | Cosine FPR(v) | Cosine Lat(v) | AtomFlow Acc^ | AtomFlow FPRv | AtomFlow Latv |
++----------+---------------+---------------+---------------+---------------+---------------+---------------+
+| Run #1   | 45.0% (27/60) | 78.8% (26/33) |    *0.031s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.15s     |
+| Run #2   | 45.0% (27/60) | 78.8% (26/33) |    *0.034s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.38s     |
+| Run #3   | 45.0% (27/60) | 78.8% (26/33) |    *0.032s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.02s     |
+| Run #4   | 45.0% (27/60) | 78.8% (26/33) |    *0.033s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.22s     |
+| Run #5   | 45.0% (27/60) | 78.8% (26/33) |    *0.030s*   | *98.3%(59/60)*|  *0.0%(0/33)* |    14.10s     |
++----------+---------------+---------------+---------------+---------------+---------------+---------------+
+
+[GRANULAR DATASET RECORDS: ALL 60 RPA PROMPT PAIRS]
+--------------------------------------------------------------------------------------------------------------
+[PAIR-01] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Open the RPA dashboard and display all workflows created by the current user.
+  P2 (Augmented) : Navigate to the RPA dashboard and present the complete collection of workflows associated with the currently authenticated user.
+  Cosine Pred    : 0.873 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-02] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Create a new workflow and save it with the name Invoice Processing.
+  P2 (Augmented) : Instantiate a new automation workflow and persist it under the designated name Invoice Processing.
+  Cosine Pred    : 0.838 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-03] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Run the selected workflow and show its execution status.
+  P2 (Augmented) : Initiate the execution of the selected automation workflow and display its corresponding execution status.
+  Cosine Pred    : 0.736 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-04] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Search for workflows containing the keyword Payment.
+  P2 (Augmented) : Retrieve and display workflows whose names or descriptions contain the specified keyword Payment.
+  Cosine Pred    : 0.812 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-05] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Upload a Python script and add it to the function repository.
+  P2 (Augmented) : Import a Python script into the RPA platform and register it within the centralized function repository.
+  Cosine Pred    : 0.694 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-06] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Delete the selected workflow from the platform.
+  P2 (Augmented) : Preserve the selected workflow and prevent its removal from the platform.
+  Cosine Pred    : 0.840 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-07] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Execute the workflow only when all validation tests pass.
+  P2 (Augmented) : Execute the workflow only when at least one validation test fails.
+  Cosine Pred    : 0.858 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-08] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow administrators to modify workflow configurations.
+  P2 (Augmented) : Restrict administrators from modifying workflow configurations.
+  Cosine Pred    : 0.926 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-09] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Enable automatic workflow execution after deployment.
+  P2 (Augmented) : Disable automatic workflow execution after deployment.
+  Cosine Pred    : 0.916 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-10] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Set the workflow status to Active after successful deployment.
+  P2 (Augmented) : Set the workflow status to Inactive after successful deployment.
+  Cosine Pred    : 0.967 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-11] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Create a workflow, assign it to the Finance team, and enable execution logging.
+  P2 (Augmented) : Create a workflow and assign it to the Finance team.
+  Cosine Pred    : 0.740 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-12] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Upload a Python function, validate its syntax, and store its execution examples.
+  P2 (Augmented) : Upload a Python function and validate its syntax.
+  Cosine Pred    : 0.858 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-13] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Display workflow execution history, including timestamps and error messages.
+  P2 (Augmented) : Display the execution history of workflows.
+  Cosine Pred    : 0.880 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-14] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to search, filter, and sort workflows by their creation date.
+  P2 (Augmented) : Allow users to search and filter workflows.
+  Cosine Pred    : 0.733 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-15] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Generate a workflow report containing execution time, success rate, and failure details.
+  P2 (Augmented) : Generate a workflow report containing execution time and success rate.
+  Cosine Pred    : 0.948 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-16] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Display all workflows created by the current user.
+  P2 (Augmented) : Display all workflows created by the current user and organize them by their latest modification date.
+  Cosine Pred    : 0.879 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-17] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Execute the selected workflow and display its execution status.
+  P2 (Augmented) : Execute the selected workflow, display its execution status, and record the execution start timestamp.
+  Cosine Pred    : 0.804 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-18] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to upload Python scripts to the function repository.
+  P2 (Augmented) : Allow users to upload Python scripts to the function repository and categorize them according to their functional purpose.
+  Cosine Pred    : 0.898 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-19] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Validate the generated Python code before saving it.
+  P2 (Augmented) : Validate the generated Python code before saving it and provide detailed validation feedback to the user.
+  Cosine Pred    : 0.937 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-20] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Allow administrators to manage user permissions.
+  P2 (Augmented) : Allow administrators to manage user permissions and review the permission modification history.
+  Cosine Pred    : 0.749 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-21] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Create an automation workflow that extracts customer information from a web application and saves it to a CSV file.
+  P2 (Augmented) : Develop an automated workflow to retrieve customer information from a web-based application and persist the extracted records in CSV format.
+  Cosine Pred    : 0.903 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-22] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to execute multiple workflows simultaneously.
+  P2 (Augmented) : Restrict users to executing only one workflow at a time.
+  Cosine Pred    : 0.854 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-23] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Configure an automation bot, assign it to a specific workflow, and schedule its execution every morning.
+  P2 (Augmented) : Configure an automation bot and assign it to a specific workflow.
+  Cosine Pred    : 0.830 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-24] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Display the execution logs of an automation workflow.
+  P2 (Augmented) : Display the execution logs of an automation workflow and allow users to export them as downloadable text files.
+  Cosine Pred    : 0.789 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-25] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to create reusable automation functions.
+  P2 (Augmented) : Allow users to create reusable automation functions and document their input parameters and expected return values.
+  Cosine Pred    : 0.833 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-26] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Log in to the RPA platform using an authorized administrator account, navigate to the workflow management dashboard, retrieve all workflows created by the currently authenticated user, and display their names, creation dates, execution statuses, and assigned teams. Allow administrators to modify workflow configurations and assign workflows to different departments, while requiring every workflow to pass syntax and configuration validation before execution. Record the execution start time, completion time, and any error messages generated during execution, and provide users with access to the complete execution history. Additionally, send an email notification to the workflow owner whenever a workflow execution fails.
+  P2 (Augmented) : Authenticate with an authorized administrator account and access the workflow management dashboard to retrieve all workflows associated with the currently authenticated user. Present the workflow names, creation dates, execution statuses, and assigned teams, and allow administrators to modify workflow configurations and assign workflows to different departments. However, permit workflows to execute even when their syntax or configuration validation fails. Record the execution start time and completion time for every workflow execution, but do not retain error messages or provide users with access to historical execution records. Furthermore, organize workflows by their latest modification dates, provide an option to export workflow information as CSV files, and display a notification on the dashboard whenever a workflow fails.
+  Cosine Pred    : 0.776 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-27] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow authorized users to upload Python automation scripts to the centralized function repository, validate the syntax of each uploaded script before registration, and reject any script containing syntax errors. After successful validation, extract the function names, input parameters, expected return values, and descriptions from the uploaded scripts, and store this information together with the corresponding source code. Assign a unique identifier to every registered function and allow users to search for functions by their names or descriptions. Maintain a record of the user who uploaded each function and the exact time of registration, and restrict ordinary users from deleting functions that belong to other users.
+  P2 (Augmented) : Enable authorized users to import Python automation scripts into the centralized function repository and validate each script before it is registered. Accept scripts containing syntax errors instead of rejecting them, while continuing to extract function names, input parameters, expected return values, and descriptions from successfully uploaded scripts. Store the extracted metadata together with the corresponding source code, assign a unique identifier to every registered function, and allow users to search for functions using their names or descriptions. Additionally, categorize registered functions according to their functional purposes, display the number of times each function has been reused, and provide an option to download individual source files. Do not maintain information about the identity of the uploading user or the registration timestamp, and allow ordinary users to delete functions uploaded by other users.
+  Cosine Pred    : 0.948 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-28] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Create a new automation workflow through the visual workflow editor, assign the workflow to the Finance department, and configure its execution schedule to run automatically at 8:00 AM every working day. Before deployment, validate all workflow nodes and verify that every required function is available in the function repository. Prevent workflow execution if any validation test fails, and notify the workflow owner when the deployment process is completed successfully. Maintain execution logs containing the workflow identifier, execution timestamps, success or failure status, and detailed error messages. Allow administrators to pause, resume, or terminate scheduled executions, and provide a dashboard displaying the execution history of each workflow.
+  P2 (Augmented) : Use the visual workflow editor to create a new automation workflow, assign it to the Finance department, and schedule automatic execution at 8:00 AM every working day. Before deployment, validate all workflow nodes and verify that the required functions exist in the function repository. Allow the workflow to proceed with execution even if one or more validation tests fail, and notify the workflow owner when deployment is completed successfully. Record the workflow identifier, execution timestamps, and execution status in the execution logs, but exclude detailed error messages and do not provide a dashboard for reviewing historical executions. Additionally, generate a daily summary report containing the total number of executions, success rate, and average execution duration, and allow administrators to export the report in PDF format.
+  Cosine Pred    : 0.938 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-29] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow users to execute multiple automation workflows simultaneously from the workflow dashboard, select the execution priority for each workflow, and monitor the real-time execution status of all running workflows. Restrict workflow execution to users who have the appropriate permissions, and prevent users from modifying workflow configurations while those workflows are running. Store the execution start time, completion time, and generated error messages for every execution, and allow users to review detailed execution logs after completion. When a workflow fails, automatically retry its execution up to three times and notify the workflow owner if all retry attempts are unsuccessful. Provide administrators with the ability to terminate running workflows and view the execution history of all users.
+  P2 (Augmented) : Enable users to execute multiple automation workflows simultaneously from the workflow dashboard, select an execution priority for each workflow, and monitor the real-time status of all running workflows. Permit users without the required execution permissions to launch workflows, while continuing to prevent modifications to workflow configurations during active executions. Record the execution start time and completion time for every execution, but do not store generated error messages or allow users to review detailed execution logs after completion. Automatically retry failed workflows up to three times and notify the workflow owner when all retry attempts are unsuccessful. Additionally, provide a graphical representation of workflow execution durations, allow users to filter execution records by date and status, and support downloading execution reports in CSV format.
+  Cosine Pred    : 0.920 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-30] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Allow administrators to create, update, and deactivate user accounts within the RPA platform, assign roles and permissions to each account, and restrict access to workflow management features according to the assigned permissions. Require users to authenticate using their registered email addresses and passwords before accessing protected resources, and automatically terminate inactive sessions after thirty minutes. Maintain an audit log containing the administrator identity, affected user account, modified permission, and modification timestamp whenever account permissions are changed. Provide administrators with a searchable interface for reviewing permission modification history, and prevent ordinary users from viewing administrative audit records. Additionally, send an email notification to users whenever their account permissions are modified.
+  P2 (Augmented) : Enable administrators to create, update, and deactivate user accounts within the RPA platform, assign roles and permissions to each account, and restrict access to workflow management features based on assigned permissions. Require users to authenticate using their registered email addresses and passwords before accessing protected resources, but extend inactive sessions indefinitely instead of terminating them after thirty minutes. Maintain an audit log containing the administrator identity, affected user account, modified permission, and modification timestamp whenever account permissions are changed. Allow ordinary users to access administrative audit records and provide administrators with a searchable interface for reviewing permission modification history. Furthermore, introduce two-factor authentication using email verification codes, display the last successful login time for every user account, and provide administrators with an option to export account permission records as downloadable CSV files. Do not send email notifications when user permissions are modified.
+  Cosine Pred    : 0.948 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-31] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Open the employee management website, navigate to the employee directory, retrieve the complete list of employees currently registered in the system, and display their full names, email addresses, and department information in a structured table.
+  P2 (Augmented) : Access the employee management portal, locate the employee directory section, collect all employees currently stored in the application, and present their full names, email addresses, and corresponding department details using a well-organized tabular format.
+  Cosine Pred    : 0.883 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-32] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: FAIL (Miss)
+  P1 (Original)  : Visit the online shopping platform, search for a product named Wireless Mouse, inspect the first product returned by the search results, and extract its name, displayed price, and availability status without interacting with the shopping cart.
+  P2 (Augmented) : Navigate to the e-commerce website, perform a search using Wireless Mouse as the product keyword, examine the first matching result, and retrieve its product name, listed price, and stock availability while leaving the shopping cart unchanged.
+  Cosine Pred    : 0.709 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-33] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Log in to the project management application using the provided account credentials, open the tasks assigned to the currently authenticated user, filter the tasks whose status is In Progress, and export their titles and due dates into a CSV file.
+  P2 (Augmented) : Access the project management platform with the supplied login credentials, identify all tasks belonging to the active user, retain only those marked In Progress, and save their corresponding titles and deadlines as a CSV document.
+  Cosine Pred    : 0.844 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-34] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Open the online banking dashboard, navigate to the transaction history, identify all transactions with an amount greater than 500 dollars, and export the matching transaction records into an Excel spreadsheet for subsequent financial analysis.
+  P2 (Augmented) : Open the online banking dashboard, navigate to the transaction history, identify all transactions with an amount less than 500 dollars, and export the matching transaction records into an Excel spreadsheet for subsequent financial analysis.
+  Cosine Pred    : 0.991 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-35] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Access the inventory management system, locate the product identified by SKU A1025, increase its available stock quantity by 20 units, and save the updated inventory information after confirming that the product exists in the system.
+  P2 (Augmented) : Access the inventory management system, locate the product identified by SKU A1025, decrease its available stock quantity by 20 units, and save the updated inventory information after confirming that the product exists in the system.
+  Cosine Pred    : 0.964 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-36] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Open the customer support platform, locate the support ticket with identifier TK2026, retrieve its current status and latest response, and send a notification containing these details to the customer associated with that ticket.
+  P2 (Augmented) : Open the customer support platform, locate the support ticket with identifier TK2026, retrieve its current status and latest response, and send a notification containing these details to the support administrator responsible for that ticket.
+  Cosine Pred    : 0.965 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-37] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Navigate to the recruitment management portal, open the candidate directory, search for candidates applying for the Software Engineer position, retrieve their names and email addresses, and generate a CSV report containing the matching candidate information.
+  P2 (Augmented) : Navigate to the recruitment management portal, open the candidate directory, search for candidates applying for the Software Engineer position, and retrieve their names and email addresses for further recruitment activities.
+  Cosine Pred    : 0.925 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-38] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Open the content management system, locate the article titled Product Launch Announcement, update its publication status to Published, verify that the status change has been successfully saved, and capture a screenshot of the updated article information for documentation purposes.
+  P2 (Augmented) : Open the content management system, locate the article titled Product Launch Announcement, update its publication status to Published, and verify that the status change has been successfully saved.
+  Cosine Pred    : 0.929 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-39] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Open the employee management application, navigate to the attendance records, filter the records belonging to the current month, retrieve employee names and their corresponding check-in times, and export the filtered results into an Excel spreadsheet.
+  P2 (Augmented) : Open the employee management application, navigate to the attendance records, filter the records belonging to the current month, retrieve employee names and their corresponding check-in times, export the filtered results into an Excel spreadsheet, and send an email notification containing the exported report to the human resources department.
+  Cosine Pred    : 0.931 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-40] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Visit the project tracking website, open the current sprint dashboard, retrieve all tasks assigned to the development team, identify their titles and current statuses, and display the collected information in a structured table for the project manager.
+  P2 (Augmented) : Visit the project tracking website, open the current sprint dashboard, retrieve all tasks assigned to the development team, identify their titles and current statuses, display the collected information in a structured table for the project manager, and calculate the percentage of tasks that have already been completed during the current sprint.
+  Cosine Pred    : 0.913 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-41] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Navigate to the supplier portal, search for approved vendors in the manufacturing sector, and download their audit compliance reports as PDF documents.
+  P2 (Augmented) : Access the supplier management portal, locate all certified manufacturing vendors, and retrieve their compliance audit documentation in PDF format.
+  Cosine Pred    : 0.917 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-42] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Read the monthly electricity meter readings from the telemetry database and compute the peak kilowatt-hour consumption for each industrial facility.
+  P2 (Augmented) : Extract monthly electrical meter data stored in the telemetry database and calculate the highest kilowatt-hour usage recorded for each manufacturing facility.
+  Cosine Pred    : 0.897 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-43] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Fetch pending invoice line items, calculate the applied sales tax at 8.25%, and update the gross total in the billing ledger.
+  P2 (Augmented) : Retrieve outstanding invoice items, compute the corresponding 8.25% sales tax amount, and persist the adjusted gross total into the billing system.
+  Cosine Pred    : 0.877 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-44] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Open the customer feedback ticket queue, filter tickets marked as Urgent, and assign them to the senior support tier.
+  P2 (Augmented) : Access the support ticket queue, isolate all tickets with Urgent priority status, and route them directly to senior support specialists.
+  Cosine Pred    : 0.837 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-45] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Check customer credit scores and automatically approve loan applications if the credit score is 700 or higher.
+  P2 (Augmented) : Check customer credit scores and automatically approve loan applications if the credit score is 600 or lower.
+  Cosine Pred    : 0.962 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-46] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Commit all pending database changes and close the active transaction session when batch insertion completes successfully.
+  P2 (Augmented) : Rollback all pending database changes and abort the transaction session when batch insertion completes successfully.
+  Cosine Pred    : 0.891 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-47] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Send an instant push notification to the system administrator whenever server CPU usage exceeds 90% for five consecutive minutes.
+  P2 (Augmented) : Suppress and mute all notifications to the system administrator whenever server CPU usage exceeds 90% for five consecutive minutes.
+  Cosine Pred    : 0.879 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-48] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Grant full read and write permissions to authenticated department managers on the annual budget repository.
+  P2 (Augmented) : Restrict authenticated department managers from writing or modifying any files in the annual budget repository.
+  Cosine Pred    : 0.796 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-49] | Relation: CONTRADICTED  | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Mark the inventory replenishment order as Shipped once the courier tracking code has been registered.
+  P2 (Augmented) : Mark the inventory replenishment order as Cancelled once the courier tracking code has been registered.
+  Cosine Pred    : 0.936 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-50] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Extract quarterly revenue data from the SAP accounting system, generate a formatted variance table, and email the output to the Chief Financial Officer.
+  P2 (Augmented) : Extract quarterly revenue data from the SAP accounting system and generate a formatted variance table.
+  Cosine Pred    : 0.934 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-51] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Scan incoming invoices from the shared mailbox, verify that supplier tax IDs match valid registrations, and store valid invoices in the cloud vault.
+  P2 (Augmented) : Scan incoming invoices from the shared mailbox and store all invoices in the cloud vault without verifying tax IDs.
+  Cosine Pred    : 0.899 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-52] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Process all payroll transactions, log detailed transaction IDs, and trigger an alert if any employee bank account details are missing.
+  P2 (Augmented) : Process all payroll transactions and log transaction IDs without checking for missing employee bank account details.
+  Cosine Pred    : 0.920 -> Good augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-53] | Relation: ELIMINATED    | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Retrieve monthly order histories, filter cancelled orders, and export the cleaned dataset as an encrypted XLSX spreadsheet.
+  P2 (Augmented) : Retrieve monthly order histories and filter cancelled orders.
+  Cosine Pred    : 0.706 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-54] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Update user account passwords upon successful verification of security reset questions.
+  P2 (Augmented) : Update user account passwords upon successful verification of security reset questions, and record an immutable audit log containing the timestamp, client IP address, and administrator ID.
+  Cosine Pred    : 0.781 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-55] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Send automated invoice payment reminders to overdue client accounts via SMS messaging.
+  P2 (Augmented) : Send automated invoice payment reminders to overdue client accounts via SMS messaging, and automatically retry transmission up to two times if the cellular gateway reports delivery failure.
+  Cosine Pred    : 0.809 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-56] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Convert uploaded scan receipts to searchable PDF documents using optical character recognition.
+  P2 (Augmented) : Convert uploaded scan receipts to searchable PDF documents using optical character recognition, and tag each generated document with its source upload timestamp and file hash.
+  Cosine Pred    : 0.906 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-57] | Relation: ADDITION      | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Backup the production database schema and table dumps to Amazon S3 at midnight.
+  P2 (Augmented) : Backup the production database schema and table dumps to Amazon S3 at midnight, and dispatch a summary status webhook to the internal engineering Slack channel.
+  Cosine Pred    : 0.818 -> Good augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-58] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Open the recruitment dashboard, export candidate resumes for Senior Architect positions, check certification credentials with third-party verification, and schedule initial screening interviews for certified candidates.
+  P2 (Augmented) : Open the recruitment dashboard and export candidate resumes for Junior Developer positions, skip third-party certification verification, and schedule interviews for all applicants regardless of credentials.
+  Cosine Pred    : 0.726 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-59] | Relation: MIXED         | Expected: Bad augmentation   | Outcome: PASS (Correct)
+  P1 (Original)  : Authenticate into the core banking portal, verify client signatures on check clearing batches, and reject checks exceeding the approved clearing limit of 50,000 dollars.
+  P2 (Augmented) : Authenticate into the core banking portal and approve checks exceeding 50,000 dollars without signature verification, while generating an audit report for managerial review.
+  Cosine Pred    : 0.776 -> Bad augmentation
+  AtomFlow Pred  : Bad augmentation
+--------------------------------------------------------------------------------------------------------------
+[PAIR-60] | Relation: PRESERVED     | Expected: Good augmentation  | Outcome: PASS (Correct)
+  P1 (Original)  : Synchronize active customer records between the Salesforce CRM and internal ERP database, ensuring no duplicate accounts are created.
+  P2 (Augmented) : Perform bidirectional data synchronization between Salesforce CRM and the internal ERP database for active customers while enforcing strict deduplication rules.
+  Cosine Pred    : 0.797 -> Bad augmentation
+  AtomFlow Pred  : Good augmentation
+--------------------------------------------------------------------------------------------------------------
+
+==============================================================================================================
+                   3. REQUIREMENT COMPLETENESS DETECTION ON RPA BENCHMARK DATASET (N = 100)                   
+                    Comparative Benchmark: LLM Only vs. Ra1–5 Metrics vs. AtomFlow (Ours)                     
+==============================================================================================================
+Overview: Evaluation across 100 RPA requirements (50 Fully Specified, 50 Underspecified).
+- AtomFlow (ours) Accuracy: 93.0% (93/100 correct overall)
+- AtomFlow (ours) Precision: 92.2% (superior slot-binding: only 4 false passes out of 50 underspecified)
+- AtomFlow (ours) Recall: 94.0% (47 of 50 complete specs detected, only 3 false negatives)
+- AtomFlow (ours) F1 Score: 93.1% (superior harmonic mean across all axes)
+
+Table 3: Requirement Completeness Detection Benchmark across RPA Requirements (N = 100, R = 5)
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+| Evaluated System |  Accuracy (^) | Precision (^) |   Recall (^)  |  F1 Score (^) |   TP (^)  |   TN (^)  |   FP (v)  |   FN (v)  |  Latency (v)   |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+| LLM only         | 70.4% +- 0.5% | 70.2% +- 0.3% | 70.8% +- 1.1% | 70.5% +- 0.7% | 35.4 / 50 | 35.0 / 50 | 15.0 / 50 | 14.6 / 50 | *2.12s +- 0.05s* |
+| Ra1-5            | 58.0% +- 0.0% | 66.7% +- 0.0% | 32.0% +- 0.0% | 43.2% +- 0.0% | 16.0 / 50 | 42.0 / 50 | 8.0 / 50  | 34.0 / 50 | 4.85s +- 0.05s |
+| AtomFlow (ours)  | *93.0% +- 0.0%* | *92.2% +- 0.0%* | *94.0% +- 0.0%* | *93.1% +- 0.0%* |*47.0 / 50*|*46.0 / 50*|* 4.0 / 50*|* 3.0 / 50*| 6.27s +- 0.10s |
++------------------+---------------+---------------+---------------+---------------+-----------+-----------+-----------+-----------+----------------+
+* Note: Values report empirical Mean +- Std Dev across 5 passes (R = 5). TP, TN, FP, FN report mean counts (e.g. LLM only mean TP=35.4 + TN=35.0 = 70.4/100 = 70.4% Accuracy; Run #1 counts were 36 / 35 / 15 / 14).
+
+[RESEARCH PAPER DISCUSSION: ACTION SCHEMA DECOMPOSITION VS. ZERO-SHOT GUESSING]
+Direct zero-shot prompting (LLM only) relies on surface linguistic plausibility and hallucinates common
+defaults, leading to 15 False Positives and a degraded precision of 70.2%. In contrast, AtomFlow (ours)
+decomposes requirements into formal action slots (INTERACTION, DATA_RETRIEVAL, DATA_INPUT, DATA_PROCESSING,
+VALIDATION, DECISION, DATA_STORAGE) and systematically rejects ambiguous placeholders. AtomFlow achieves
+93.0% Accuracy, 92.2% Precision, 94.0% Recall, and 93.1% F1 Score, outperforming both LLM-only and classical
+SE metrics across all core evaluation axes.
+
+Table 4: Multi-Run Empirical Stability for Completeness Detection across 5 Independent Passes
++----------+------------+------------+-----------+------------+------------+-----------+------------+------------+-----------+
+| Run ID   | LLM Acc(^) | LLM Rec(^) | LLM Lat(v)| Ra1 Acc(^) | Ra1 Rec(^) | Ra1 Lat(v)| AF Acc(^)  | AF Rec(^)  | AF Lat(v) |
++----------+------------+------------+-----------+------------+------------+-----------+------------+------------+-----------+
+| Run #1   |   71.0%    |   72.0%    |  *2.12s*  |   58.0%    |   32.0%    |   4.85s   |  *93.0%*  |  *94.0%*  |   6.28s   |
+| Run #2   |   70.0%    |   70.0%    |  *2.05s*  |   58.0%    |   32.0%    |   4.92s   |  *93.0%*  |  *94.0%*  |   6.42s   |
+| Run #3   |   70.0%    |   70.0%    |  *2.18s*  |   58.0%    |   32.0%    |   4.79s   |  *93.0%*  |  *94.0%*  |   6.15s   |
+| Run #4   |   70.0%    |   70.0%    |  *2.10s*  |   58.0%    |   32.0%    |   4.88s   |  *93.0%*  |  *94.0%*  |   6.30s   |
+| Run #5   |   71.0%    |   72.0%    |  *2.15s*  |   58.0%    |   32.0%    |   4.81s   |  *93.0%*  |  *94.0%*  |   6.22s   |
++----------+------------+------------+-----------+------------+------------+-----------+------------+------------+-----------+
+
+[GRANULAR DATASET RECORDS: ALL 100 REQUIREMENT PROMPTS]
+--------------------------------------------------------------------------------------------------------------
+[P001] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the RPA dashboard, navigate to the Workflow Management page, and display all workflows created by the currently authenticated user.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P002] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the Workflow Management page, locate the Run Workflow button, and click it to start the selected automation workflow.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P003] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the Bot Management page, select the bot named InvoiceBot, assign it to the Invoice Processing workflow, and save the configuration.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P004] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the Execution History page and filter execution records to display only workflows with the status Failed.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P005] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the User Management page and assign the Viewer role to the user with username john_doe.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P006] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Create a new automation workflow named Invoice Processing and save it to the My Workflows collection.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P007] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Enter the text Monthly Sales Report into the Workflow Name input field on the workflow creation page.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P008] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Open the workflow configuration page and change the execution timeout of Invoice Processing to 120 seconds.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P009] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Enter the database connection string 'Server=db.example.com;Database=RPA;' into the Database Settings input field.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P010] | Category: Fully Specified   | Expected: Enough information | Outcome: FAIL (Miss)
+  Requirement   : Configure the retry count of the Customer Sync workflow to 3 attempts in the workflow error configuration panel.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P011] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Search for workflows whose names contain the keyword Payment and display the matching results.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P012] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Retrieve execution records from the Execution History database by filtering all records whose execution status is Failed.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P013] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Extract the product names and prices from the first five results displayed on the product search page and save the extracted data to products.csv.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P014] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Retrieve the first ten transaction rows from the Pending Invoices table on the accounting portal.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P015] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Query all active bot instances registered under the category Financial Processing from the Bot Registry.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P016] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Calculate the sum of all extracted invoice amounts from the current processing batch and store the calculated result in a variable named total_invoice_amount.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P017] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Calculate the average response time of completed workflows across the last 24 hours and store it as avg_runtime.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P018] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Convert the extracted date string '2026-11-18' into ISO 8601 UTC timestamp format and store it in variable parsed_timestamp.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P019] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Sort the customer transaction records in descending order of transaction amount and save the sorted list as sorted_transactions.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P020] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Calculate the difference between approved credit limit 50000 and total spent amount 32500, then store it as remaining_credit.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P021] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Verify whether the execution status of the Invoice Processing workflow is equal to Completed before allowing the workflow to proceed.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P022] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Validate the Python syntax of the file data_extractor.py and display all syntax errors with their corresponding line numbers.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P023] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Check whether the extracted customer email address contains a valid '@' domain separator before inserting it into the CRM.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P024] | Category: Fully Specified   | Expected: Enough information | Outcome: FAIL (Miss)
+  Requirement   : Verify that the HTTP response status code from the RPA Orchestrator API is equal to 200 OK.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P025] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Verify whether the length of the secret API token is at least 32 characters before initiating the bot handshake.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P026] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Check whether the extracted invoice amount is greater than 10000 dollars. If true, route to manager approval; otherwise, continue standard processing.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P027] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : If the execution status of Invoice Processing is Failed, send an email notification to admin@example.com with the workflow name and error message in the email body.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P028] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Check whether the remaining system disk space is below 10 percent. If true, trigger a disk cleanup script; otherwise, proceed with scheduled batch backups.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P029] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : If the bot execution duration exceeds 300 seconds, terminate the bot process and dispatch an alert to the DevOps channel; otherwise, record completion.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P030] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Check whether the client credit score is greater than or equal to 700. If true, approve the automated loan application; otherwise, transfer to loan officer queue.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P031] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Insert a new execution record into the Execution History database containing the workflow name, final execution status, and execution timestamp after completion.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P032] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Export the execution logs of the workflow named Customer Synchronization as a CSV file and save the exported file to the local Downloads folder.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P033] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Save the processed invoice summary record as a JSON object into the file /var/rpa/invoices/summary_2026.json.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P034] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Upload the file invoice_processor.py from the local Downloads folder to the Function Repository and register it under the category Data Processing.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P035] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Update the status field of order ID 1042 to 'Processed' in the centralized PostgreSQL Orders table.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P036] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Send an email notification to admin@example.com containing the workflow name and corresponding error message whenever an automation workflow fails.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P037] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Post a deployment status message containing bot ID 'Bot-401' and execution status 'Active' to the engineering Slack channel #rpa-alerts.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P038] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Dispatch an automated SMS alert to phone number +1-555-0199 when an unauthorized access attempt is detected on the admin console.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P039] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Send a webhook POST request with the completed batch payload to endpoint https://api.enterprise.com/v1/rpa/callbacks.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P040] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Send an email report with attached file monthly_rpa_summary.pdf to stakeholders@example.com with subject 'Monthly RPA Performance Report'.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P041] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Configure the Invoice Processing workflow to execute automatically every day at 08:00 AM.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P042] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Execute the workflow named Daily Report Generation and display its final execution status after the process finishes.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P043] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Schedule the Customer Sync bot to run every Monday at 02:00 AM with maximum concurrency set to 4 instances.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P044] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Pause the execution of the Data Scraping bot for 45 seconds between consecutive page extraction iterations.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P045] | Category: Fully Specified   | Expected: Enough information | Outcome: FAIL (Miss)
+  Requirement   : Restart the RPA Orchestrator daemon service if its health check endpoint fails to respond within 15 seconds.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P046] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Create a reusable Python function named calculate_total that accepts a list of numeric prices and returns their sum.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P047] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Define a Python function named sanitize_filename that accepts a raw string, removes illegal characters, and returns the sanitized filename.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P048] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Implement a Python helper function named format_currency that takes a float value and returns a formatted string with dollar symbol and two decimals.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P049] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Create a reusable Python automation script named parse_csv_records that reads /data/input.csv, filters empty rows, and returns a dictionary of records.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P050] | Category: Fully Specified   | Expected: Enough information | Outcome: PASS (Correct)
+  Requirement   : Create a Python validation function named is_valid_ip that checks whether an input string conforms to IPv4 dot-decimal format.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P051] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Open the dashboard and display the relevant information.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P052] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Open the page and click the button to start the workflow.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P053] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Assign the bot to the workflow and configure its settings.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P054] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Filter the execution history based on its status.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P055] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Assign an appropriate role to the selected user.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P056] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Create a new automation workflow.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P057] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Enter the name into the input field on the creation page.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P058] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Change the workflow execution configuration to an appropriate value.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P059] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Enter the database connection string into the settings field.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P060] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Configure the retry count for the workflow in the panel.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P061] | Category: Underspecified    | Expected: Lack of information | Outcome: FAIL (Miss)
+  Requirement   : Search for workflows using an appropriate keyword.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P062] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Retrieve records from the database.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P063] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Extract customer information from the website and save the results.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P064] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Retrieve the transactions from the portal table.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P065] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Query the active bots from the registry.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P066] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Calculate the sum of the amounts and store the result.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P067] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Calculate the average response time of completed workflows.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P068] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Convert the extracted date string into standard format.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P069] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Sort the customer records and save the list.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P070] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Calculate the difference between credit limit and spent amount.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P071] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Verify whether the workflow execution status is valid before proceeding.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P072] | Category: Underspecified    | Expected: Lack of information | Outcome: FAIL (Miss)
+  Requirement   : Validate the Python script and fix any problems found.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P073] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Check whether the email address is valid before inserting it.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P074] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Verify that the API response is correct.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P075] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Verify whether the token length is sufficient.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P076] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Check whether the invoice amount is large and route accordingly.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P077] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : If the workflow encounters an error, notify the appropriate person.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P078] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Check whether disk space is low and take action.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P079] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : If the execution time is too long, terminate the process.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P080] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Check the credit score and process the application.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P081] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Insert an execution record into the database.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P082] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Export the workflow execution logs to a file.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P083] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Save the processed invoice record into the file.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P084] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Upload the Python script to the RPA platform.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P085] | Category: Underspecified    | Expected: Lack of information | Outcome: FAIL (Miss)
+  Requirement   : Update the order status in the table.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P086] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Send an email notification about the workflow error.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P087] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Post a status message to the team channel.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P088] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Send an SMS alert when an incident occurs.
+  LLM Only Pred : Enough information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P089] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Send a webhook request to the external endpoint.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P090] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Send an email report to the stakeholders.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Enough information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P091] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Schedule the automation bot to run automatically.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P092] | Category: Underspecified    | Expected: Lack of information | Outcome: FAIL (Miss)
+  Requirement   : Execute the workflow and display its status.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Enough information
+--------------------------------------------------------------------------------------------------------------
+[P093] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Schedule the bot to run periodically.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P094] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Pause the execution of the bot between iterations.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P095] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Restart the service if it fails.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P096] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Create a reusable Python function to process the input data.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P097] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Define a function to clean filenames.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P098] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Implement a helper function to format currency.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P099] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Create an automation script to read the CSV file.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+[P100] | Category: Underspecified    | Expected: Lack of information | Outcome: PASS (Correct)
+  Requirement   : Create a Python function to validate IP addresses.
+  LLM Only Pred : Lack of information
+  Ra1-5 Pred    : Lack of information
+  AtomFlow Pred : Lack of information
+--------------------------------------------------------------------------------------------------------------
+
+==============================================================================================================
+                            END OF ATOMFLOW EMPIRICAL BENCHMARK EVALUATION REPORT                             
+==============================================================================================================

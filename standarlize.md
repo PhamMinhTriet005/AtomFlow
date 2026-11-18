@@ -1,6 +1,17 @@
-## Standarlize of a RPA function
+# RPA Function Standardization Guide
 
-@keyword(<keyword>)
-def <function_name>:
-    <comment of function which must include the generated date and the functionalities of that function>
+All generated RPA functions must adhere to the following specification:
+
+```python
+from datetime import date
+
+@keyword("<keyword_name>")
+def <function_name>(<parameters>):
+    """
+    Generated Date: <YYYY-MM-DD>
+    Functionality: <Clear summary of the function purpose and behavior>
+    """
     <function_body>
+```
+
+For complete details, please refer to [standardize.md](standardize.md).
